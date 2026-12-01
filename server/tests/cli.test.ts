@@ -98,3 +98,14 @@ test('sessions: list and end', async () => {
   (app.hub as any).tick(); // the server notices within 5 s; here at once
   assert.equal((await api(base, 'GET', `/api/v1/sessions/${code}`)).status, 404);
 });
+
+test('map reports: list, done, delete', async () => {
+  const r = await api(base, 'POST', '/api/v1/map-reports', { json: { lat: 51.3, lon: 9.5, category: 'building', note: 'Kirche fehlt', region: 'kassel', version: '2.1.2' } });
+  const id = r.body.report.id;
+  assert.match(cli('reports'), new RegExp(`${id} {2}open {2}building .*Kirche fehlt`));
+  cli('reports', 'done', id);
+  assert.doesNotMatch(cli('reports', '--open'), new RegExp(id));
+  assert.match(cli('reports', '--region', 'kassel'), new RegExp(`${id} {2}done`));
+  cli('reports', 'delete', id);
+  assert.doesNotMatch(cli('reports'), new RegExp(id));
+});

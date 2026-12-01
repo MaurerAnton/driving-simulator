@@ -29,7 +29,7 @@ describe('info and CORS', () => {
     assert.equal(r.body.name, 'Fahrsim Baunatal server');
     assert.equal(r.body.server, '1.0.0');
     assert.equal(r.body.api, 1);
-    assert.deepEqual(r.body.capabilities, ['accounts', 'images', 'images360', 'progress', 'multiplayer']);
+    assert.deepEqual(r.body.capabilities, ['accounts', 'images', 'images360', 'progress', 'multiplayer', 'mapReports']);
     assert.equal(r.body.limits.imageBytes, 200_000);
     assert.equal(r.body.limits.sessionPlayers, 16);
     assert.equal(r.body.registration, false);

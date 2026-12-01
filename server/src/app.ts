@@ -15,9 +15,11 @@ import type { Duplex } from 'node:stream';
 import { readFileSync } from 'node:fs';
 import type { Config } from './config.ts';
 import {
-  type Account, type Db, type Settings, countAdmins, countProgressKinds, deleteAccount, deleteImageRow, deleteProgress,
-  getAccount, getImage, getProgress, getSettings, insertSession, listAccounts, listProgress, listTokens, now, openDb,
-  putProgress, putSettings, queryImages, revokeTokens, sessionByCode, tokenRow, touchToken, updateAccount, updateImage,
+  type Account, type Db, type Settings, countAdmins, countMapReports, countProgressKinds, deleteAccount, deleteImageRow,
+  deleteMapReport, deleteProgress, getAccount, getImage, getMapReport, getProgress, getSettings, insertMapReport,
+  insertSession, listAccounts, listProgress, listTokens, mapReportByClient, now, openDb, putProgress, putSettings,
+  queryImages, queryMapReports, revokeTokens, sessionByCode, setMapReportDone, tokenRow, touchToken, updateAccount,
+  updateImage,
 } from './db.ts';
 import {
   ApiError, bad, clientIp, corsHeaders, forbidden, notFound, numIn, optBool, optNum, originAllowed, readBody, readJson,
@@ -27,8 +29,9 @@ import { boundaryOf, MultipartError, parseMultipart } from './multipart.ts';
 import { Hub, sessionJson, WS_MAX_MESSAGE } from './multiplayer.ts';
 import { perHour, perMinute } from './ratelimit.ts';
 import {
-  addToken, createAccount, imageJson, parseImageMeta, publicAccount, readImageFile, removeImageFiles,
-  removeImageFilesById, storeImage, validName, type ImageMetaIn,
+  addToken, createAccount, imageJson, MAP_REPORT_CATEGORIES, MAP_REPORT_NOTE, mapReportJson, parseImageMeta,
+  parseMapReport, publicAccount, readImageFile, removeImageFiles, removeImageFilesById, storeImage, validName,
+  type ImageMetaIn,
 } from './services.ts';
 import { CODE_RE, ID_RE, PREFIX_LEN, TOKEN_RE, hashToken, newCode, newId, sameHash } from './tokens.ts';
 import { acceptUpgrade, rejectUpgrade } from './websocket.ts';
@@ -47,6 +50,10 @@ export const PROGRESS_BYTES = 1024 * 1024;
 const PROGRESS_KINDS_MAX = 100;
 const KIND_RE = /^[a-z0-9_-]{1,32}$/;
 const SESSIONS_PER_ACCOUNT = 5;
+/** Map reports kept at most (the developer deletes the ones dealt with); beyond, new ones are refused. */
+export const MAP_REPORTS_MAX = 20_000;
+/** The body of a map report (a spot, a category, a note of ≤ 500 characters and a few short fields). */
+const MAP_REPORT_BYTES = 4096;
 /** Uploads are read into memory whole; this many at once at most. */
 const MAX_PARALLEL_UPLOADS = 6;
 let uploadsRunning = 0;
@@ -90,9 +97,10 @@ export function createApp(config: Config): App {
   const registerLimit = perHour(config.registrationsPerHour);
   const uploadLimit = perHour(config.uploadsPerHour);
   const sessionLimit = perHour(30);
+  const mapReportLimit = perHour(config.mapReportsPerHour);
   const wsPerIp = new Map<string, number>();
   const sweeper = setInterval(() => {
-    for (const l of [ipLimit, tokenLimit, authFailLimit, registerLimit, uploadLimit, sessionLimit]) l.sweep();
+    for (const l of [ipLimit, tokenLimit, authFailLimit, registerLimit, uploadLimit, sessionLimit, mapReportLimit]) l.sweep();
   }, 60_000);
   sweeper.unref();
 
@@ -169,10 +177,11 @@ export function createApp(config: Config): App {
       const s = settings();
       return json(c, 200, {
         name: 'Fahrsim Baunatal server', server: SERVER_VERSION, api: 1,
-        capabilities: ['accounts', 'images', 'images360', 'progress', 'multiplayer'],
+        capabilities: ['accounts', 'images', 'images360', 'progress', 'multiplayer', 'mapReports'],
         limits: {
           imageBytes: config.imageBytes, thumbBytes: config.thumbBytes, thumbSide: 1024, sessionPlayers: config.sessionPlayers,
           progressBytes: PROGRESS_BYTES, chatLength: 300, stateHz: 15, wsMessageBytes: WS_MAX_MESSAGE,
+          mapReportNote: MAP_REPORT_NOTE,
         },
         registration: s.registration, guests: s.guests, motd: s.motd, source: SOURCE_URL,
       });
@@ -468,6 +477,61 @@ export function createApp(config: Config): App {
         const s = CODE_RE.test(code) ? hub.get(code) : undefined;
         if (!s) throw notFound('no such session');
         return json(c, 200, { session: sessionJson(s) });
+      }
+      throw notFound();
+    }
+
+    // map reports: places where the map is wrong – anybody may send one, the admin (the developer) reads them
+    if (p[0] === 'map-reports') {
+      if (at('map-reports') && method === 'POST') {
+        const body = await readJson(req, MAP_REPORT_BYTES);
+        const m = parseMapReport(body);
+        // (sent again – the game did not hear the answer: the stored one)
+        const seen = m.clientId !== null ? mapReportByClient(db, m.clientId) : null;
+        if (seen) {
+          if (seen.account !== (c.account?.id ?? null)) throw new ApiError(409, 'id_taken', 'another report has this id');
+          return json(c, 200, { report: mapReportJson(db, seen) });
+        }
+        if (config.mapReportsPerHour === 0 || !mapReportLimit.take(c.account ? c.account.id : 'ip:' + c.ip)) {
+          throw new ApiError(429, 'rate_limited', 'too many map reports, try again later');
+        }
+        if (countMapReports(db) >= MAP_REPORTS_MAX) throw new ApiError(503, 'reports_full', 'the server keeps no more map reports for now');
+        const row = {
+          id: newId(), client_id: m.clientId, account: c.account?.id ?? null, lat: m.lat, lon: m.lon, x: m.x, y: m.y, z: m.z,
+          region: m.region, category: m.category, note: m.note, version: m.version, reported: m.reported, created: now(), done: 0,
+        };
+        insertMapReport(db, row);
+        return json(c, 201, { report: mapReportJson(db, row) });
+      }
+      needAdmin(c);
+      if (at('map-reports') && method === 'GET') {
+        const q = url.searchParams;
+        const category = q.get('category') ?? undefined;
+        if (category !== undefined && !(MAP_REPORT_CATEGORIES as readonly string[]).includes(category)) throw bad('unknown category');
+        const doneQ = q.get('done');
+        if (doneQ !== null && doneQ !== '0' && doneQ !== '1') throw bad('done must be 0 or 1');
+        const limit = q.has('limit') ? numIn(Number(q.get('limit')), 'limit', 1, 1000) : 200;
+        const rows = queryMapReports(db, {
+          region: q.get('region') ?? undefined, category, done: doneQ === null ? undefined : doneQ === '1', limit: Math.floor(limit),
+        });
+        const names = new Map<string, string>();
+        return json(c, 200, { reports: rows.map((r) => mapReportJson(db, r, names)), total: countMapReports(db) });
+      }
+      if (p.length === 2) {
+        if (!ID_RE.test(p[1])) throw notFound('no such report');
+        const r = getMapReport(db, p[1]);
+        if (!r) throw notFound('no such report');
+        if (method === 'GET') return json(c, 200, { report: mapReportJson(db, r) });
+        if (method === 'PATCH') {
+          const body = await readJson(req, 1024);
+          const done = optBool(body.done, 'done');
+          if (done !== undefined) setMapReportDone(db, r.id, done);
+          return json(c, 200, { report: mapReportJson(db, getMapReport(db, r.id)!) });
+        }
+        if (method === 'DELETE') {
+          deleteMapReport(db, r.id);
+          return json(c, 200, { deleted: true });
+        }
       }
       throw notFound();
     }

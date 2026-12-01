@@ -46,6 +46,8 @@ export interface Config {
   registrationsPerHour: number;
   /** Image uploads per hour and account. */
   uploadsPerHour: number;
+  /** Map reports per hour and account (or IP address, without a token). */
+  mapReportsPerHour: number;
   /** Largest JSON request body (bytes). */
   jsonBytes: number;
   /** Minutes until an empty multiplayer session ends. */
@@ -112,6 +114,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, over: Partial<C
     ratePerToken: num(env, 'FAHRSIM_RATE_TOKEN', 1200, 1, 1_000_000),
     registrationsPerHour: num(env, 'FAHRSIM_REGISTRATIONS_PER_HOUR', 5, 0, 100_000),
     uploadsPerHour: num(env, 'FAHRSIM_UPLOADS_PER_HOUR', 120, 0, 100_000),
+    mapReportsPerHour: num(env, 'FAHRSIM_MAP_REPORTS_PER_HOUR', 60, 0, 100_000),
     jsonBytes: num(env, 'FAHRSIM_JSON_BYTES', 1_200_000, 1024, 64 * 1024 * 1024),
     sessionEmptyMinutes: num(env, 'FAHRSIM_SESSION_EMPTY_MINUTES', 30, 1, 24 * 60),
     wsPerIp: num(env, 'FAHRSIM_WS_PER_IP', 8, 1, 10_000),

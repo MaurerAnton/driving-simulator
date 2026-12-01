@@ -13,8 +13,9 @@
 import { readFileSync } from 'node:fs';
 import { loadConfig } from './config.ts';
 import {
-  type Db, countAdmins, deleteAccount, deleteImageRow, endSession, findAccount, getImage, getSettings, listAccounts,
-  listTokens, liveSessions, openDb, putSettings, queryImages, revokeTokens, updateAccount,
+  type Db, countAdmins, deleteAccount, deleteImageRow, deleteMapReport, endSession, findAccount, getImage, getSettings,
+  listAccounts, listTokens, liveSessions, openDb, putSettings, queryImages, queryMapReports, revokeTokens,
+  setMapReportDone, updateAccount,
 } from './db.ts';
 import { ApiError } from './http.ts';
 import {
@@ -45,6 +46,9 @@ const HELP = `Fahrsim Baunatal server – admin commands
   image delete <id>
   sessions                                             running multiplayer sessions
   sessions end <code>                                  end one (players get "bye")
+  reports [--open] [--region <id>] [--limit <n>]       map reports sent from the game, newest first
+  reports done <id> [on|off]                           mark one as dealt with (or open again)
+  reports delete <id>
 
 Configuration as for the server: FAHRSIM_DATA (data directory), FAHRSIM_PEPPER.`;
 
@@ -214,6 +218,28 @@ function run(argv: string[]): void {
       if (cmd === 'end') {
         if (!pos[0] || !endSession(db, pos[0].toUpperCase())) fail('no such running session');
         console.log('ended (the server tells the players within a few seconds)');
+        return;
+      }
+      break;
+    }
+    case 'reports': {
+      // (its own options: `reports --open` has no sub-command before them)
+      const r0 = parseArgs(argv.slice(1), ['open']);
+      const [sub, id, onoff] = r0.pos;
+      if (!sub) {
+        for (const r of queryMapReports(db, { region: r0.opt.region, done: r0.opt.open ? false : undefined, limit: Number(r0.opt.limit ?? 1000) })) {
+          console.log(`${r.id}  ${r.done ? 'done' : 'open'}  ${r.category}  ${r.lat.toFixed(6)},${r.lon.toFixed(6)}  ${r.region || '(site map)'}  ${r.version}  ${r.created}  ${r.note}`);
+        }
+        return;
+      }
+      if (sub === 'done') {
+        if (!id || !setMapReportDone(db, id, onoff === undefined ? true : onOff(onoff))) fail('no such report');
+        console.log('changed');
+        return;
+      }
+      if (sub === 'delete') {
+        if (!id || !deleteMapReport(db, id)) fail('no such report');
+        console.log('deleted');
         return;
       }
       break;

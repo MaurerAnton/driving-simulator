@@ -14,7 +14,9 @@
  * - `progress`: the player's opaque documents, one per account and kind,
  *   with a revision number for conflict detection;
  * - `sessions`: multiplayer sessions (who is connected lives only in the
- *   running server; the table lets the CLI list and end sessions).
+ *   running server; the table lets the CLI list and end sessions);
+ * - `map_reports`: places where a player found the map wrong (a spot, a
+ *   category, a short note), for the developer to fix the map there.
  *
  * The database runs in WAL mode, so the CLI may use it while the server runs.
  */
@@ -87,6 +89,25 @@ CREATE TABLE IF NOT EXISTS sessions (
   created TEXT NOT NULL,
   ended TEXT
 );
+CREATE TABLE IF NOT EXISTS map_reports (
+  id TEXT PRIMARY KEY,
+  client_id TEXT,
+  account TEXT REFERENCES accounts(id) ON DELETE SET NULL,
+  lat REAL NOT NULL,
+  lon REAL NOT NULL,
+  x REAL,
+  y REAL,
+  z REAL,
+  region TEXT NOT NULL DEFAULT '',
+  category TEXT NOT NULL,
+  note TEXT NOT NULL DEFAULT '',
+  version TEXT NOT NULL DEFAULT '',
+  reported TEXT,
+  created TEXT NOT NULL,
+  done INTEGER NOT NULL DEFAULT 0
+);
+CREATE UNIQUE INDEX IF NOT EXISTS map_reports_client ON map_reports(client_id);
+CREATE INDEX IF NOT EXISTS map_reports_created ON map_reports(created);
 `;
 
 export function openDb(dataDir: string): Db {
@@ -406,4 +427,69 @@ export function endSession(db: Db, idOrCode: string): boolean {
 /** Removes ended sessions older than a day (the table is only a list of what runs). */
 export function pruneSessions(db: Db): void {
   db.prepare('DELETE FROM sessions WHERE ended IS NOT NULL AND ended < ?').run(new Date(Date.now() - 86400_000).toISOString());
+}
+
+// ---------------------------------------------------------------- map reports
+
+export interface MapReportRow {
+  id: string;
+  client_id: string | null;
+  account: string | null;
+  lat: number;
+  lon: number;
+  x: number | null;
+  y: number | null;
+  z: number | null;
+  region: string;
+  category: string;
+  note: string;
+  version: string;
+  reported: string | null;
+  created: string;
+  done: number;
+}
+
+export function insertMapReport(db: Db, r: MapReportRow): void {
+  db.prepare(`INSERT INTO map_reports (id, client_id, account, lat, lon, x, y, z, region, category, note, version, reported, created, done)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .run(r.id, r.client_id, r.account, r.lat, r.lon, r.x, r.y, r.z, r.region, r.category, r.note, r.version, r.reported, r.created, r.done);
+}
+
+export function getMapReport(db: Db, id: string): MapReportRow | null {
+  return (db.prepare('SELECT * FROM map_reports WHERE id = ?').get(id) as MapReportRow | undefined) ?? null;
+}
+
+export function mapReportByClient(db: Db, clientId: string): MapReportRow | null {
+  return (db.prepare('SELECT * FROM map_reports WHERE client_id = ?').get(clientId) as MapReportRow | undefined) ?? null;
+}
+
+export function countMapReports(db: Db): number {
+  return (db.prepare('SELECT COUNT(*) AS n FROM map_reports').get() as { n: number }).n;
+}
+
+export interface MapReportQuery {
+  region?: string;
+  category?: string;
+  /** true: only those marked done, false: only those still open, undefined: all */
+  done?: boolean;
+  limit: number;
+}
+
+/** Newest first. */
+export function queryMapReports(db: Db, q: MapReportQuery): MapReportRow[] {
+  const where: string[] = [];
+  const args: (string | number)[] = [];
+  if (q.region !== undefined) { where.push('region = ?'); args.push(q.region); }
+  if (q.category !== undefined) { where.push('category = ?'); args.push(q.category); }
+  if (q.done !== undefined) { where.push('done = ?'); args.push(q.done ? 1 : 0); }
+  const sql = `SELECT * FROM map_reports ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY created DESC, id LIMIT ?`;
+  return db.prepare(sql).all(...args, q.limit) as unknown as MapReportRow[];
+}
+
+export function setMapReportDone(db: Db, id: string, done: boolean): boolean {
+  return db.prepare('UPDATE map_reports SET done = ? WHERE id = ?').run(done ? 1 : 0, id).changes > 0;
+}
+
+export function deleteMapReport(db: Db, id: string): boolean {
+  return db.prepare('DELETE FROM map_reports WHERE id = ?').run(id).changes > 0;
 }
