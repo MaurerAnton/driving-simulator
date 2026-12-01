@@ -58,6 +58,16 @@ Opaque, versioned documents per account, by kind: `lessons`, `routes`, `tours`, 
     does not simulate. Unknown fields are passed through (newer games may send more).
 - Sessions end when the host leaves (unless `"keep": true` and another player becomes host) or after 30 min empty.
 
+## Map reports (places where the map is wrong)
+Capability `mapReports` (servers that do not list it have no such endpoint – the game keeps its reports locally).
+- `POST /api/v1/map-reports` `{"id"?: "<the game's own id>", "lat", "lon", "x"?, "y"?, "z"?, "region"?: "<region id, ''
+  the site's map>", "category": "road_missing"|"road_wrong"|"speed_limit"|"building"|"other", "note"?: "…",
+  "version"?: "<game version>", "time"?: "<when the player reported it>"}` → 201 `{"report": {…}}`. No account needed (a
+  token, if sent, is recorded as the reporter). Sending the same `id` again returns the stored report with 200 (a
+  retried upload is kept once).
+- Admin: `GET /api/v1/map-reports?region=&category=&done=0|1&limit=` → `{"reports": […], "total": n}` (newest first),
+  `GET /api/v1/map-reports/<id>`, `PATCH` `{"done": bool}`, `DELETE`. CLI: `reports`, `reports done <id>`, `reports delete <id>`.
+
 ## Details (server 1.0.0)
 
 Everything below is what server 1.0.0 does beyond the summary above; all of it is compatible with it (extra fields,
@@ -71,7 +81,7 @@ extra endpoints). A game must ignore fields it does not know.
 `unauthorized` (401, no token), `bad_token` (401, unknown/revoked token – the game should forget it),
 `account_disabled` (403), `not_admin` (403), `forbidden`, `origin_not_allowed`, `registration_closed`, `not_found`,
 `conflict`, `token_taken`, `last_admin`, `too_many_tokens`, `too_many_kinds`, `too_many_sessions`, `not_a_list`,
-`too_large` (413), `busy` (503, too many uploads at once – retry), `bad_image` (415), `not_equirectangular` / `thumb_too_big` (422), `rate_limited` (429, header
+`id_taken`, `too_large` (413), `busy` (503, too many uploads at once – retry), `reports_full` (503), `bad_image` (415), `not_equirectangular` / `thumb_too_big` (422), `rate_limited` (429, header
 `Retry-After`), `internal` (500).
 
 **Accounts.** Names: 1–40 characters (trimmed, control characters removed). An account object is
@@ -101,6 +111,15 @@ send it, so the game fetches them and uses an object URL; public ones need no to
 `POST /api/v1/progress/<kind>/items` `{"item": <any JSON ≤ 256 KB>}` appends to a list document (created if missing;
 409 `not_a_list` if the stored document is no list) → `{"rev", "items", "dropped"}`: when the list would pass 1 MB the
 oldest items are dropped. At most 100 kinds per account.
+
+**Map reports.** (Added after server 1.0.0, on branch `server/map-reports`.) Body ≤ 4 KB; `id` 8–40 of
+`A-Za-z0-9_-` (409 `id_taken` when it is another reporter's), `lat` −90…90, `lon` −180…180, `x`/`z` −1e7…1e7 and `y`
+−1e5…1e5 (the game's world metres), `region` ≤ 64 characters, `note` ≤ 500 (`limits.mapReportNote`) and `version`
+≤ 32 characters (control characters become spaces, trimmed), `time` any ISO-8601 time (stored in UTC). Report object:
+`{"id", "clientId", "account": id | null, "accountName": name | null, "lat", "lon", "x", "y", "z", "region",
+"category", "note", "version", "time", "created", "done"}`. At most `FAHRSIM_MAP_REPORTS_PER_HOUR` (default 60) per
+hour and account, or per IP address without a token (429 `rate_limited`); the server keeps at most 20000 (503
+`reports_full` beyond – the admin deletes those dealt with). `limit` 1–1000, default 200.
 
 **Sessions.** Making one needs an account. `maxPlayers` 2…`limits.sessionPlayers` (default the limit); `guests` (default
 false) lets guests in (if the admin's `guests` setting allows), `keep` (default false) keeps the session when the host

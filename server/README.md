@@ -38,6 +38,7 @@ Im Spiel den Server `http://localhost:8080` eintragen und mit dem Token anmelden
 | `FAHRSIM_RATE_IP` / `FAHRSIM_RATE_TOKEN` | `600` / `1200` | Anfragen je Minute und IP / Token |
 | `FAHRSIM_REGISTRATIONS_PER_HOUR` | `5` | neue Konten je Stunde und IP |
 | `FAHRSIM_UPLOADS_PER_HOUR` | `120` | Bilder je Stunde und Konto |
+| `FAHRSIM_MAP_REPORTS_PER_HOUR` | `60` | Kartenfehler-Meldungen je Stunde und Konto (ohne Konto: je IP) |
 | `FAHRSIM_WS_PER_IP` | `8` | gleichzeitige WebSockets je IP |
 | `FAHRSIM_JSON_BYTES` | `1200000` | größter JSON-Rumpf |
 | `FAHRSIM_SOURCE_URL` | Projekt auf GitHub | Quelltext-Adresse (AGPL § 13) – bei eigener veränderter Fassung setzen |
@@ -57,6 +58,8 @@ node src/cli.ts account revoke Anna AbC123    # Token anhand seiner ersten 6 Zei
 node src/cli.ts settings registration on
 node src/cli.ts image import pano.jpg --owner Anna --lat 51.2563 --lon 9.4181 --kind pano360 --visibility public
 node src/cli.ts sessions
+node src/cli.ts reports --open                # gemeldete Kartenfehler, die neuesten zuerst
+node src/cli.ts reports done <id>             # als erledigt markieren
 ```
 
 Mit Docker: `docker compose exec fahrsim node src/cli.ts …`.
@@ -151,14 +154,15 @@ token hashes, ≥ 16 characters – **never change it**, every token would stop 
 `FAHRSIM_ORIGINS` (allowed browser origins, comma-separated, `*` as wildcard for a port or a host label),
 `FAHRSIM_REGISTRATION`, `FAHRSIM_MOTD`, `FAHRSIM_IMAGE_BYTES`, `FAHRSIM_THUMB_BYTES`, `FAHRSIM_SESSION_PLAYERS`,
 `FAHRSIM_SESSION_EMPTY_MINUTES`, `FAHRSIM_RATE_IP`, `FAHRSIM_RATE_TOKEN`, `FAHRSIM_REGISTRATIONS_PER_HOUR`,
-`FAHRSIM_UPLOADS_PER_HOUR`, `FAHRSIM_WS_PER_IP`, `FAHRSIM_JSON_BYTES`, `FAHRSIM_SOURCE_URL` (AGPL § 13: point it to
+`FAHRSIM_UPLOADS_PER_HOUR`, `FAHRSIM_MAP_REPORTS_PER_HOUR`, `FAHRSIM_WS_PER_IP`, `FAHRSIM_JSON_BYTES`, `FAHRSIM_SOURCE_URL` (AGPL § 13: point it to
 your modified source), `FAHRSIM_LOG` (`quiet`). Registration, guests, motd and origins are then changed by the admin
 (game, `PATCH /api/v1/admin/settings` or CLI) and kept in the database.
 
 ## Command line
 
 `node src/cli.ts help` lists everything: accounts (create with `--admin` / `--token <custom>`, list, show, token,
-revoke by prefix, admin on/off, disable, rename, delete), settings, image import/list/delete, sessions list/end. With
+revoke by prefix, admin on/off, disable, rename, delete), settings, image import/list/delete, sessions list/end,
+map reports (`reports [--open] [--region <id>]`, `reports done <id> [on|off]`, `reports delete <id>`). With
 Docker: `docker compose exec fahrsim node src/cli.ts …`.
 
 ## Running it on your own VPS
