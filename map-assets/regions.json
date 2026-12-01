@@ -1,5 +1,5 @@
 {
-  "latest": "nrw-haltern-am-see",
+  "latest": "hamburg-neugraben-fischbek",
   "regions": [
     {
       "id": "suedwest",
@@ -10829,6 +10829,426 @@
       "map": "regions/lsa-bernburg/map.json",
       "tiles": [
         "854.tar"
+      ]
+    },
+    {
+      "id": "hamburg-neugraben-fischbek",
+      "name": "Neugraben-Fischbek",
+      "box": [
+        22000,
+        -254000,
+        35000,
+        -240000
+      ],
+      "map": "regions/hamburg-neugraben-fischbek/map.json",
+      "tiles": [
+        "855.tar"
+      ]
+    },
+    {
+      "id": "nrw-emmerich",
+      "name": "Emmerich",
+      "box": [
+        -225000,
+        -76000,
+        -210000,
+        -61000
+      ],
+      "map": "regions/nrw-emmerich/map.json",
+      "tiles": [
+        "856.tar"
+      ]
+    },
+    {
+      "id": "nrw-kreuztal",
+      "name": "Kreuztal",
+      "box": [
+        -107000,
+        24000,
+        -92000,
+        39000
+      ],
+      "map": "regions/nrw-kreuztal/map.json",
+      "tiles": [
+        "857.tar"
+      ]
+    },
+    {
+      "id": "saarland-merzig",
+      "name": "Merzig",
+      "box": [
+        -207000,
+        191000,
+        -192000,
+        206000
+      ],
+      "map": "regions/saarland-merzig/map.json",
+      "tiles": [
+        "858.tar"
+      ]
+    },
+    {
+      "id": "bayern-forchheim",
+      "name": "Forchheim",
+      "box": [
+        113000,
+        161000,
+        128000,
+        176000
+      ],
+      "map": "regions/bayern-forchheim/map.json",
+      "tiles": [
+        "859.tar"
+      ]
+    },
+    {
+      "id": "lsa-schoenebeck",
+      "name": "Schönebeck",
+      "box": [
+        152000,
+        -96000,
+        167000,
+        -81000
+      ],
+      "map": "regions/lsa-schoenebeck/map.json",
+      "tiles": [
+        "860.tar"
+      ]
+    },
+    {
+      "id": "sh-ahrensburg",
+      "name": "Ahrensburg",
+      "box": [
+        46000,
+        -278000,
+        61000,
+        -263000
+      ],
+      "map": "regions/sh-ahrensburg/map.json",
+      "tiles": [
+        "861.tar"
+      ]
+    },
+    {
+      "id": "nrw-rietberg",
+      "name": "Rietberg",
+      "box": [
+        -75000,
+        -69000,
+        -60000,
+        -54000
+      ],
+      "map": "regions/nrw-rietberg/map.json",
+      "tiles": [
+        "862.tar"
+      ]
+    },
+    {
+      "id": "lsa-wittenberg",
+      "name": "Wittenberg",
+      "box": [
+        216000,
+        -82000,
+        231000,
+        -67000
+      ],
+      "map": "regions/lsa-wittenberg/map.json",
+      "tiles": [
+        "863.tar"
+      ]
+    },
+    {
+      "id": "nrw-delbrueck",
+      "name": "Delbrück",
+      "box": [
+        -66000,
+        -64000,
+        -51000,
+        -49000
+      ],
+      "map": "regions/nrw-delbrueck/map.json",
+      "tiles": [
+        "864.tar"
+      ]
+    },
+    {
+      "id": "lsa-naumburg",
+      "name": "Naumburg",
+      "box": [
+        161000,
+        0,
+        176000,
+        15000
+      ],
+      "map": "regions/lsa-naumburg/map.json",
+      "tiles": [
+        "865.tar"
+      ]
+    },
+    {
+      "id": "sh-geesthacht",
+      "name": "Geesthacht",
+      "box": [
+        56000,
+        -251000,
+        71000,
+        -236000
+      ],
+      "map": "regions/sh-geesthacht/map.json",
+      "tiles": [
+        "866.tar"
+      ]
+    },
+    {
+      "id": "nrw-oelde",
+      "name": "Oelde",
+      "box": [
+        -94000,
+        -72000,
+        -79000,
+        -57000
+      ],
+      "map": "regions/nrw-oelde/map.json",
+      "tiles": [
+        "867.tar"
+      ]
+    },
+    {
+      "id": "bw-vaihingen-an-der-enz",
+      "name": "Vaihingen an der Enz",
+      "box": [
+        -38000,
+        250000,
+        -23000,
+        265000
+      ],
+      "map": "regions/bw-vaihingen-an-der-enz/map.json",
+      "tiles": [
+        "868.tar"
+      ]
+    },
+    {
+      "id": "lsa-koethen",
+      "name": "Köthen",
+      "box": [
+        170000,
+        -67000,
+        185000,
+        -52000
+      ],
+      "map": "regions/lsa-koethen/map.json",
+      "tiles": [
+        "869.tar"
+      ]
+    },
+    {
+      "id": "nrw-warstein",
+      "name": "Warstein",
+      "box": [
+        -81000,
+        -29000,
+        -66000,
+        -14000
+      ],
+      "map": "regions/nrw-warstein/map.json",
+      "tiles": [
+        "870.tar"
+      ]
+    },
+    {
+      "id": "bayern-unterschleissheim",
+      "name": "Unterschleißheim",
+      "box": [
+        156000,
+        320000,
+        171000,
+        335000
+      ],
+      "map": "regions/bayern-unterschleissheim/map.json",
+      "tiles": [
+        "871.tar"
+      ]
+    },
+    {
+      "id": "bayern-neuburg-an-der-donau",
+      "name": "Neuburg an der Donau",
+      "box": [
+        125000,
+        271000,
+        140000,
+        286000
+      ],
+      "map": "regions/bayern-neuburg-an-der-donau/map.json",
+      "tiles": [
+        "872.tar"
+      ]
+    },
+    {
+      "id": "nrw-geilenkirchen",
+      "name": "Geilenkirchen",
+      "box": [
+        -238000,
+        20000,
+        -223000,
+        35000
+      ],
+      "map": "regions/nrw-geilenkirchen/map.json",
+      "tiles": [
+        "873.tar"
+      ]
+    },
+    {
+      "id": "lsa-zeitz",
+      "name": "Zeitz",
+      "box": [
+        184000,
+        10000,
+        199000,
+        25000
+      ],
+      "map": "regions/lsa-zeitz/map.json",
+      "tiles": [
+        "874.tar"
+      ]
+    },
+    {
+      "id": "sh-rendsburg",
+      "name": "Rendsburg",
+      "box": [
+        8000,
+        -347000,
+        23000,
+        -332000
+      ],
+      "map": "regions/sh-rendsburg/map.json",
+      "tiles": [
+        "875.tar"
+      ]
+    },
+    {
+      "id": "bayern-schwandorf-in-bayern",
+      "name": "Schwandorf in Bayern",
+      "box": [
+        190000,
+        202000,
+        205000,
+        217000
+      ],
+      "map": "regions/bayern-schwandorf-in-bayern/map.json",
+      "tiles": [
+        "876.tar"
+      ]
+    },
+    {
+      "id": "niedersachsen-bramsche",
+      "name": "Bramsche",
+      "box": [
+        -105000,
+        -137000,
+        -90000,
+        -122000
+      ],
+      "map": "regions/niedersachsen-bramsche/map.json",
+      "tiles": [
+        "877.tar"
+      ]
+    },
+    {
+      "id": "nrw-plettenberg",
+      "name": "Plettenberg",
+      "box": [
+        -114000,
+        -3000,
+        -99000,
+        12000
+      ],
+      "map": "regions/nrw-plettenberg/map.json",
+      "tiles": [
+        "878.tar"
+      ]
+    },
+    {
+      "id": "nrw-lennestadt",
+      "name": "Lennestadt",
+      "box": [
+        -101000,
+        7000,
+        -86000,
+        22000
+      ],
+      "map": "regions/nrw-lennestadt/map.json",
+      "tiles": [
+        "879.tar"
+      ]
+    },
+    {
+      "id": "nrw-kevelaer",
+      "name": "Kevelaer",
+      "box": [
+        -226000,
+        -48000,
+        -211000,
+        -33000
+      ],
+      "map": "regions/nrw-kevelaer/map.json",
+      "tiles": [
+        "880.tar"
+      ]
+    },
+    {
+      "id": "bayern-koenigsbrunn",
+      "name": "Königsbrunn",
+      "box": [
+        105000,
+        322000,
+        120000,
+        337000
+      ],
+      "map": "regions/bayern-koenigsbrunn/map.json",
+      "tiles": [
+        "881.tar"
+      ]
+    },
+    {
+      "id": "nrw-selm",
+      "name": "Selm",
+      "box": [
+        -141000,
+        -58000,
+        -126000,
+        -43000
+      ],
+      "map": "regions/nrw-selm/map.json",
+      "tiles": [
+        "882.tar"
+      ]
+    },
+    {
+      "id": "nrw-mechernich",
+      "name": "Mechernich",
+      "box": [
+        -202000,
+        63000,
+        -187000,
+        78000
+      ],
+      "map": "regions/nrw-mechernich/map.json",
+      "tiles": [
+        "883.tar"
+      ]
+    },
+    {
+      "id": "nrw-hamminkeln",
+      "name": "Hamminkeln",
+      "box": [
+        -202000,
+        -64000,
+        -187000,
+        -49000
+      ],
+      "map": "regions/nrw-hamminkeln/map.json",
+      "tiles": [
+        "884.tar"
       ]
     }
   ]
