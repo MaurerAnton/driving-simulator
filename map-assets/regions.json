@@ -1,5 +1,5 @@
 {
-  "latest": "nrw-erkrath",
+  "latest": "nrw-herzogenrath",
   "regions": [
     {
       "id": "suedwest",
@@ -9988,6 +9988,426 @@
       "map": "regions/nrw-buende/map.json",
       "tiles": [
         "793.tar"
+      ]
+    },
+    {
+      "id": "nrw-herzogenrath",
+      "name": "Herzogenrath",
+      "box": [
+        -240000,
+        31000,
+        -225000,
+        46000
+      ],
+      "map": "regions/nrw-herzogenrath/map.json",
+      "tiles": [
+        "794.tar"
+      ]
+    },
+    {
+      "id": "berlin-staaken",
+      "name": "Staaken",
+      "box": [
+        246000,
+        -158000,
+        255000,
+        -143000
+      ],
+      "map": "regions/berlin-staaken/map.json",
+      "tiles": [
+        "795.tar"
+      ]
+    },
+    {
+      "id": "bayern-amberg",
+      "name": "Amberg",
+      "box": [
+        172000,
+        190000,
+        187000,
+        205000
+      ],
+      "map": "regions/bayern-amberg/map.json",
+      "tiles": [
+        "796.tar"
+      ]
+    },
+    {
+      "id": "nrw-erkelenz",
+      "name": "Erkelenz",
+      "box": [
+        -224000,
+        8000,
+        -209000,
+        23000
+      ],
+      "map": "regions/nrw-erkelenz/map.json",
+      "tiles": [
+        "797.tar"
+      ]
+    },
+    {
+      "id": "saarland-homburg",
+      "name": "Homburg",
+      "box": [
+        -156000,
+        205000,
+        -143000,
+        220000
+      ],
+      "map": "regions/saarland-homburg/map.json",
+      "tiles": [
+        "798.tar"
+      ]
+    },
+    {
+      "id": "bayern-straubing",
+      "name": "Straubing",
+      "box": [
+        226000,
+        250000,
+        241000,
+        265000
+      ],
+      "map": "regions/bayern-straubing/map.json",
+      "tiles": [
+        "799.tar"
+      ]
+    },
+    {
+      "id": "rlp-pirmasens",
+      "name": "Pirmasens",
+      "box": [
+        -137000,
+        220000,
+        -122000,
+        235000
+      ],
+      "map": "regions/rlp-pirmasens/map.json",
+      "tiles": [
+        "800.tar"
+      ]
+    },
+    {
+      "id": "bayern-weiden",
+      "name": "Weiden",
+      "box": [
+        192000,
+        163000,
+        207000,
+        178000
+      ],
+      "map": "regions/bayern-weiden/map.json",
+      "tiles": [
+        "801.tar"
+      ]
+    },
+    {
+      "id": "bayern-kaufbeuren",
+      "name": "Kaufbeuren",
+      "box": [
+        86000,
+        366000,
+        101000,
+        381000
+      ],
+      "map": "regions/bayern-kaufbeuren/map.json",
+      "tiles": [
+        "802.tar"
+      ]
+    },
+    {
+      "id": "nrw-nettetal",
+      "name": "Nettetal",
+      "box": [
+        -225000,
+        -18000,
+        -210000,
+        -3000
+      ],
+      "map": "regions/nrw-nettetal/map.json",
+      "tiles": [
+        "803.tar"
+      ]
+    },
+    {
+      "id": "nrw-lemgo",
+      "name": "Lemgo",
+      "box": [
+        -42000,
+        -94000,
+        -27000,
+        -79000
+      ],
+      "map": "regions/nrw-lemgo/map.json",
+      "tiles": [
+        "804.tar"
+      ]
+    },
+    {
+      "id": "nrw-heinsberg",
+      "name": "Heinsberg",
+      "box": [
+        -239000,
+        10000,
+        -224000,
+        25000
+      ],
+      "map": "regions/nrw-heinsberg/map.json",
+      "tiles": [
+        "805.tar"
+      ]
+    },
+    {
+      "id": "niedersachsen-seevetal-2",
+      "name": "Seevetal",
+      "box": [
+        29000,
+        -246000,
+        37000,
+        -234000
+      ],
+      "map": "regions/niedersachsen-seevetal-2/map.json",
+      "tiles": [
+        "806.tar"
+      ]
+    },
+    {
+      "id": "saarland-voelklingen",
+      "name": "Völklingen",
+      "box": [
+        -191000,
+        213000,
+        -187000,
+        228000
+      ],
+      "map": "regions/saarland-voelklingen/map.json",
+      "tiles": [
+        "807.tar"
+      ]
+    },
+    {
+      "id": "bayern-germering",
+      "name": "Germering",
+      "box": [
+        141000,
+        337000,
+        156000,
+        352000
+      ],
+      "map": "regions/bayern-germering/map.json",
+      "tiles": [
+        "808.tar"
+      ]
+    },
+    {
+      "id": "hamburg-niendorf",
+      "name": "Niendorf",
+      "box": [
+        27000,
+        -270000,
+        42000,
+        -256000
+      ],
+      "map": "regions/hamburg-niendorf/map.json",
+      "tiles": [
+        "809.tar"
+      ]
+    },
+    {
+      "id": "nrw-borken",
+      "name": "Borken",
+      "box": [
+        -183000,
+        -75000,
+        -168000,
+        -60000
+      ],
+      "map": "regions/nrw-borken/map.json",
+      "tiles": [
+        "810.tar"
+      ]
+    },
+    {
+      "id": "sh-pinneberg",
+      "name": "Pinneberg",
+      "box": [
+        17000,
+        -275000,
+        32000,
+        -260000
+      ],
+      "map": "regions/sh-pinneberg/map.json",
+      "tiles": [
+        "811.tar"
+      ]
+    },
+    {
+      "id": "niedersachsen-aurich",
+      "name": "Aurich",
+      "box": [
+        -136000,
+        -255000,
+        -121000,
+        -240000
+      ],
+      "map": "regions/niedersachsen-aurich/map.json",
+      "tiles": [
+        "812.tar"
+      ]
+    },
+    {
+      "id": "bw-nuertingen",
+      "name": "Nürtingen",
+      "box": [
+        -10000,
+        285000,
+        5000,
+        300000
+      ],
+      "map": "regions/bw-nuertingen/map.json",
+      "tiles": [
+        "813.tar"
+      ]
+    },
+    {
+      "id": "bw-kirchheim-unter-teck",
+      "name": "Kirchheim unter Teck",
+      "box": [
+        -2000,
+        282000,
+        13000,
+        297000
+      ],
+      "map": "regions/bw-kirchheim-unter-teck/map.json",
+      "tiles": [
+        "814.tar"
+      ]
+    },
+    {
+      "id": "berlin-maerkisches-viertel",
+      "name": "Märkisches Viertel",
+      "box": [
+        264000,
+        -166000,
+        275000,
+        -151000
+      ],
+      "map": "regions/berlin-maerkisches-viertel/map.json",
+      "tiles": [
+        "815.tar"
+      ]
+    },
+    {
+      "id": "bayern-dachau",
+      "name": "Dachau",
+      "box": [
+        145000,
+        322000,
+        160000,
+        337000
+      ],
+      "map": "regions/bayern-dachau/map.json",
+      "tiles": [
+        "816.tar"
+      ]
+    },
+    {
+      "id": "lsa-halberstadt",
+      "name": "Halberstadt",
+      "box": [
+        106000,
+        -81000,
+        121000,
+        -66000
+      ],
+      "map": "regions/lsa-halberstadt/map.json",
+      "tiles": [
+        "817.tar"
+      ]
+    },
+    {
+      "id": "bayern-neumarkt-in-der-oberpfalz",
+      "name": "Neumarkt in der Oberpfalz",
+      "box": [
+        144000,
+        209000,
+        159000,
+        224000
+      ],
+      "map": "regions/bayern-neumarkt-in-der-oberpfalz/map.json",
+      "tiles": [
+        "818.tar"
+      ]
+    },
+    {
+      "id": "nrw-warendorf",
+      "name": "Warendorf",
+      "box": [
+        -105000,
+        -86000,
+        -90000,
+        -71000
+      ],
+      "map": "regions/nrw-warendorf/map.json",
+      "tiles": [
+        "819.tar"
+      ]
+    },
+    {
+      "id": "saarland-sankt-ingbert",
+      "name": "Sankt Ingbert",
+      "box": [
+        -172000,
+        211000,
+        -157000,
+        226000
+      ],
+      "map": "regions/saarland-sankt-ingbert/map.json",
+      "tiles": [
+        "820.tar"
+      ]
+    },
+    {
+      "id": "bayern-schwabach",
+      "name": "Schwabach",
+      "box": [
+        112000,
+        204000,
+        127000,
+        219000
+      ],
+      "map": "regions/bayern-schwabach/map.json",
+      "tiles": [
+        "821.tar"
+      ]
+    },
+    {
+      "id": "saarland-saarlouis",
+      "name": "Saarlouis",
+      "box": [
+        -199000,
+        206000,
+        -184000,
+        221000
+      ],
+      "map": "regions/saarland-saarlouis/map.json",
+      "tiles": [
+        "822.tar"
+      ]
+    },
+    {
+      "id": "nrw-ahaus",
+      "name": "Ahaus",
+      "box": [
+        -172000,
+        -101000,
+        -157000,
+        -86000
+      ],
+      "map": "regions/nrw-ahaus/map.json",
+      "tiles": [
+        "823.tar"
       ]
     }
   ]
