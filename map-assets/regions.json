@@ -1,5 +1,5 @@
 {
-  "latest": "nrw-herzogenrath",
+  "latest": "nrw-haltern-am-see",
   "regions": [
     {
       "id": "suedwest",
@@ -10408,6 +10408,427 @@
       "map": "regions/nrw-ahaus/map.json",
       "tiles": [
         "823.tar"
+      ]
+    },
+    {
+      "id": "nrw-haltern-am-see",
+      "name": "Haltern am See",
+      "box": [
+        -161000,
+        -64000,
+        -146000,
+        -49000
+      ],
+      "map": "regions/nrw-haltern-am-see/map.json",
+      "tiles": [
+        "824.tar"
+      ]
+    },
+    {
+      "id": "lsa-weissenfels",
+      "name": "Weißenfels",
+      "box": [
+        172000,
+        -6000,
+        187000,
+        9000
+      ],
+      "map": "regions/lsa-weissenfels/map.json",
+      "tiles": [
+        "825.tar"
+      ]
+    },
+    {
+      "id": "nrw-beckum",
+      "name": "Beckum",
+      "box": [
+        -102000,
+        -64000,
+        -87000,
+        -49000
+      ],
+      "map": "regions/nrw-beckum/map.json",
+      "tiles": [
+        "826.tar"
+      ]
+    },
+    {
+      "id": "lsa-stendal",
+      "name": "Stendal",
+      "box": [
+        158000,
+        -162000,
+        173000,
+        -147000
+      ],
+      "map": "regions/lsa-stendal/map.json",
+      "tiles": [
+        "827.tar"
+      ]
+    },
+    {
+      "id": "bw-sinsheim",
+      "name": "Sinsheim",
+      "box": [
+        -44000,
+        215000,
+        -29000,
+        230000
+      ],
+      "map": "regions/bw-sinsheim/map.json",
+      "tiles": [
+        "828.tar"
+      ]
+    },
+    {
+      "id": "nrw-wermelskirchen",
+      "name": "Wermelskirchen",
+      "box": [
+        -160000,
+        4000,
+        -145000,
+        19000
+      ],
+      "map": "regions/nrw-wermelskirchen/map.json",
+      "tiles": [
+        "829.tar"
+      ]
+    },
+    {
+      "id": "nrw-coesfeld",
+      "name": "Coesfeld",
+      "box": [
+        -161000,
+        -86000,
+        -146000,
+        -71000
+      ],
+      "map": "regions/nrw-coesfeld/map.json",
+      "tiles": [
+        "830.tar"
+      ]
+    },
+    {
+      "id": "lsa-bitterfeld-wolfen",
+      "name": "Bitterfeld-Wolfen",
+      "box": [
+        195000,
+        -54000,
+        210000,
+        -39000
+      ],
+      "map": "regions/lsa-bitterfeld-wolfen/map.json",
+      "tiles": [
+        "831.tar"
+      ]
+    },
+    {
+      "id": "bw-schwaebisch-hall",
+      "name": "Schwäbisch Hall",
+      "box": [
+        18000,
+        230000,
+        33000,
+        245000
+      ],
+      "map": "regions/bw-schwaebisch-hall/map.json",
+      "tiles": [
+        "832.tar"
+      ]
+    },
+    {
+      "id": "nrw-datteln",
+      "name": "Datteln",
+      "box": [
+        -150000,
+        -54000,
+        -135000,
+        -39000
+      ],
+      "map": "regions/nrw-datteln/map.json",
+      "tiles": [
+        "833.tar"
+      ]
+    },
+    {
+      "id": "nrw-emsdetten",
+      "name": "Emsdetten",
+      "box": [
+        -136000,
+        -111000,
+        -121000,
+        -96000
+      ],
+      "map": "regions/nrw-emsdetten/map.json",
+      "tiles": [
+        "834.tar"
+      ]
+    },
+    {
+      "id": "rlp-zweibruecken",
+      "name": "Zweibrücken",
+      "box": [
+        -154000,
+        214000,
+        -139000,
+        229000
+      ],
+      "map": "regions/rlp-zweibruecken/map.json",
+      "tiles": [
+        "835.tar"
+      ]
+    },
+    {
+      "id": "nrw-greven",
+      "name": "Greven",
+      "box": [
+        -132000,
+        -102000,
+        -117000,
+        -87000
+      ],
+      "map": "regions/nrw-greven/map.json",
+      "tiles": [
+        "836.tar"
+      ]
+    },
+    {
+      "id": "sh-wedel",
+      "name": "Wedel",
+      "box": [
+        11000,
+        -267000,
+        26000,
+        -256000
+      ],
+      "map": "regions/sh-wedel/map.json",
+      "tiles": [
+        "837.tar"
+      ]
+    },
+    {
+      "id": "bw-tuttlingen",
+      "name": "Tuttlingen",
+      "box": [
+        -49000,
+        356000,
+        -34000,
+        371000
+      ],
+      "map": "regions/bw-tuttlingen/map.json",
+      "tiles": [
+        "838.tar"
+      ]
+    },
+    {
+      "id": "lsa-merseburg",
+      "name": "Merseburg",
+      "box": [
+        173000,
+        -23000,
+        188000,
+        -8000
+      ],
+      "map": "regions/lsa-merseburg/map.json",
+      "tiles": [
+        "839.tar"
+      ]
+    },
+    {
+      "id": "nrw-steinfurt",
+      "name": "Steinfurt",
+      "box": [
+        -149000,
+        -109000,
+        -134000,
+        -94000
+      ],
+      "map": "regions/nrw-steinfurt/map.json",
+      "tiles": [
+        "840.tar"
+      ]
+    },
+    {
+      "id": "nrw-kempen",
+      "name": "Kempen",
+      "box": [
+        -215000,
+        -23000,
+        -200000,
+        -8000
+      ],
+      "map": "regions/nrw-kempen/map.json",
+      "tiles": [
+        "841.tar"
+      ]
+    },
+    {
+      "id": "nrw-geldern",
+      "name": "Geldern",
+      "box": [
+        -221000,
+        -40000,
+        -206000,
+        -25000
+      ],
+      "map": "regions/nrw-geldern/map.json",
+      "tiles": [
+        "842.tar"
+      ]
+    },
+    {
+      "id": "nrw-juelich",
+      "name": "Jülich",
+      "box": [
+        -221000,
+        26000,
+        -206000,
+        41000
+      ],
+      "map": "regions/nrw-juelich/map.json",
+      "tiles": [
+        "843.tar"
+      ]
+    },
+    {
+      "id": "nrw-goch",
+      "name": "Goch",
+      "box": [
+        -232000,
+        -59000,
+        -217000,
+        -44000
+      ],
+      "map": "regions/nrw-goch/map.json",
+      "tiles": [
+        "844.tar"
+      ]
+    },
+    {
+      "id": "bayern-fuerstenfeldbruck",
+      "name": "Fürstenfeldbruck",
+      "box": [
+        132000,
+        332000,
+        147000,
+        347000
+      ],
+      "map": "regions/bayern-fuerstenfeldbruck/map.json",
+      "tiles": [
+        "845.tar"
+      ]
+    },
+    {
+      "id": "bayern-erding",
+      "name": "Erding",
+      "box": [
+        180000,
+        316000,
+        195000,
+        331000
+      ],
+      "map": "regions/bayern-erding/map.json",
+      "tiles": [
+        "846.tar"
+      ]
+    },
+    {
+      "id": "sh-itzehoe",
+      "name": "Itzehoe",
+      "box": [
+        -2000,
+        -304000,
+        13000,
+        -289000
+      ],
+      "map": "regions/sh-itzehoe/map.json",
+      "tiles": [
+        "847.tar"
+      ]
+    },
+    {
+      "id": "nrw-buer",
+      "name": "Buer",
+      "box": [
+        -170000,
+        -45000,
+        -155000,
+        -30000
+      ],
+      "map": "regions/nrw-buer/map.json",
+      "tiles": [
+        "848.tar",
+        "849.tar"
+      ]
+    },
+    {
+      "id": "nrw-gevelsberg",
+      "name": "Gevelsberg",
+      "box": [
+        -151000,
+        -16000,
+        -136000,
+        -1000
+      ],
+      "map": "regions/nrw-gevelsberg/map.json",
+      "tiles": [
+        "850.tar"
+      ]
+    },
+    {
+      "id": "nrw-meschede",
+      "name": "Meschede",
+      "box": [
+        -85000,
+        -19000,
+        -70000,
+        -4000
+      ],
+      "map": "regions/nrw-meschede/map.json",
+      "tiles": [
+        "851.tar"
+      ]
+    },
+    {
+      "id": "nrw-rheinberg",
+      "name": "Rheinberg",
+      "box": [
+        -202000,
+        -43000,
+        -187000,
+        -28000
+      ],
+      "map": "regions/nrw-rheinberg/map.json",
+      "tiles": [
+        "852.tar"
+      ]
+    },
+    {
+      "id": "lsa-wernigerode",
+      "name": "Wernigerode",
+      "box": [
+        87000,
+        -74000,
+        102000,
+        -59000
+      ],
+      "map": "regions/lsa-wernigerode/map.json",
+      "tiles": [
+        "853.tar"
+      ]
+    },
+    {
+      "id": "lsa-bernburg",
+      "name": "Bernburg",
+      "box": [
+        153000,
+        -71000,
+        168000,
+        -56000
+      ],
+      "map": "regions/lsa-bernburg/map.json",
+      "tiles": [
+        "854.tar"
       ]
     }
   ]
