@@ -1,5 +1,5 @@
 {
-  "latest": "bw-wertheim",
+  "latest": "bayern-herzogenaurach",
   "regions": [
     {
       "id": "suedwest",
@@ -11613,6 +11613,48 @@
       "map": "regions/niedersachsen-syke/map.json",
       "tiles": [
         "910.tar"
+      ]
+    },
+    {
+      "id": "bayern-herzogenaurach",
+      "name": "Herzogenaurach",
+      "box": [
+        101000,
+        178000,
+        116000,
+        193000
+      ],
+      "map": "regions/bayern-herzogenaurach/map.json",
+      "tiles": [
+        "911.tar"
+      ]
+    },
+    {
+      "id": "nrw-harsewinkel",
+      "name": "Harsewinkel",
+      "box": [
+        -89000,
+        -87000,
+        -74000,
+        -72000
+      ],
+      "map": "regions/nrw-harsewinkel/map.json",
+      "tiles": [
+        "912.tar"
+      ]
+    },
+    {
+      "id": "sh-schleswig",
+      "name": "Schleswig",
+      "box": [
+        1000,
+        -371000,
+        16000,
+        -356000
+      ],
+      "map": "regions/sh-schleswig/map.json",
+      "tiles": [
+        "913.tar"
       ]
     }
   ]
