@@ -1,5 +1,5 @@
 {
-  "latest": "nrw-overath",
+  "latest": "bw-wertheim",
   "regions": [
     {
       "id": "suedwest",
@@ -11529,6 +11529,90 @@
       "map": "regions/nrw-attendorn/map.json",
       "tiles": [
         "904.tar"
+      ]
+    },
+    {
+      "id": "bw-wertheim",
+      "name": "Wertheim",
+      "box": [
+        1000,
+        162000,
+        16000,
+        174000
+      ],
+      "map": "regions/bw-wertheim/map.json",
+      "tiles": [
+        "905.tar"
+      ]
+    },
+    {
+      "id": "niedersachsen-norden",
+      "name": "Norden",
+      "box": [
+        -154000,
+        -270000,
+        -139000,
+        -255000
+      ],
+      "map": "regions/niedersachsen-norden/map.json",
+      "tiles": [
+        "906.tar"
+      ]
+    },
+    {
+      "id": "bayern-waldkraiburg",
+      "name": "Waldkraiburg",
+      "box": [
+        217000,
+        325000,
+        232000,
+        340000
+      ],
+      "map": "regions/bayern-waldkraiburg/map.json",
+      "tiles": [
+        "907.tar"
+      ]
+    },
+    {
+      "id": "nrw-salzkotten",
+      "name": "Salzkotten",
+      "box": [
+        -63000,
+        -54000,
+        -48000,
+        -39000
+      ],
+      "map": "regions/nrw-salzkotten/map.json",
+      "tiles": [
+        "908.tar"
+      ]
+    },
+    {
+      "id": "sh-bad-oldesloe",
+      "name": "Bad Oldesloe",
+      "box": [
+        55000,
+        -293000,
+        70000,
+        -278000
+      ],
+      "map": "regions/sh-bad-oldesloe/map.json",
+      "tiles": [
+        "909.tar"
+      ]
+    },
+    {
+      "id": "niedersachsen-syke",
+      "name": "Syke",
+      "box": [
+        -47000,
+        -191000,
+        -32000,
+        -182000
+      ],
+      "map": "regions/niedersachsen-syke/map.json",
+      "tiles": [
+        "910.tar"
       ]
     }
   ]
