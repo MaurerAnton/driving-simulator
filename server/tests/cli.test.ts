@@ -109,3 +109,28 @@ test('map reports: list, done, delete', async () => {
   cli('reports', 'delete', id);
   assert.doesNotMatch(cli('reports'), new RegExp(id));
 });
+
+test('patches: list, get, state, report, delete', async () => {
+  const id = 'p-cliTest_0123456';
+  const doc = { fspatch: 1, id, title: 'Zone 30', author: 'Bea', ops: [{ op: 'set', t: { k: 'edge', n: 1 }, v: { mf: 30 } }] };
+  const file = Buffer.from(JSON.stringify(doc));
+  const f = new FormData();
+  f.append('meta', JSON.stringify({ id, region: 'kassel', game: '2.2.0', licence: 'CC0-1.0' }));
+  f.append('file', new Blob([new Uint8Array(file)]), 'x.fspatch.json');
+  const r = await api(base, 'POST', '/api/v1/patches', { body: f });
+  assert.equal(r.status, 201);
+  assert.match(cli('patches'), new RegExp(`${id} {2}new {2}rev 1 {2}1 ops .*kassel .*Bea {2}Zone 30`));
+  const out = join(dir, 'got.fspatch.json');
+  assert.match(cli('patches', 'get', id, '-o', out), /got\.fspatch\.json/);
+  assert.ok(readFileSync(out).equals(file));
+  cli('patches', 'state', id, 'accepted', 'sieht', 'gut', 'aus');
+  assert.match(cli('patches', '--state', 'accepted'), new RegExp(`${id} {2}accepted`));
+  assert.doesNotMatch(cli('patches', '--state', 'new'), new RegExp(id));
+  const rep = join(dir, 'report.txt');
+  writeFileSync(rep, `${id} "Zone 30": 1 operations, 1 applied\n`);
+  cli('patches', 'report', id, '2026-11-12T10:00:00Z', rep);
+  assert.match(cli('patches', 'report', id, '2026-11-12T10:00:00Z'), /1 applied/);
+  cli('patches', 'delete', id);
+  assert.doesNotMatch(cli('patches'), new RegExp(id));
+  assert.throws(() => execFileSync(process.execPath, [CLI, 'patches', 'get', id], { env: { ...process.env, FAHRSIM_DATA: dir }, stdio: 'pipe' }));
+});

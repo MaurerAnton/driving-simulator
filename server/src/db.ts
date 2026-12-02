@@ -16,7 +16,10 @@
  * - `sessions`: multiplayer sessions (who is connected lives only in the
  *   running server; the table lets the CLI list and end sessions);
  * - `map_reports`: places where a player found the map wrong (a spot, a
- *   category, a short note), for the developer to fix the map there.
+ *   category, a short note), for the developer to fix the map there;
+ * - `patches`: patches of the game's world editor (their bytes are files in
+ *   `patches/` of the data directory), and `patch_reports`: what the applier
+ *   said of a patch on one build of a map.
  *
  * The database runs in WAL mode, so the CLI may use it while the server runs.
  */
@@ -108,6 +111,38 @@ CREATE TABLE IF NOT EXISTS map_reports (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS map_reports_client ON map_reports(client_id);
 CREATE INDEX IF NOT EXISTS map_reports_created ON map_reports(created);
+CREATE TABLE IF NOT EXISTS patches (
+  id TEXT PRIMARY KEY,
+  file TEXT NOT NULL,
+  account TEXT REFERENCES accounts(id) ON DELETE SET NULL,
+  title TEXT NOT NULL DEFAULT '',
+  author TEXT NOT NULL DEFAULT '',
+  region TEXT NOT NULL DEFAULT '',
+  game TEXT NOT NULL DEFAULT '',
+  licence TEXT NOT NULL DEFAULT '',
+  ops INTEGER NOT NULL DEFAULT 0,
+  min_x REAL,
+  min_z REAL,
+  max_x REAL,
+  max_z REAL,
+  bytes INTEGER NOT NULL,
+  sha256 TEXT NOT NULL,
+  container INTEGER NOT NULL DEFAULT 0,
+  rev INTEGER NOT NULL DEFAULT 1,
+  state TEXT NOT NULL DEFAULT 'new',
+  note TEXT NOT NULL DEFAULT '',
+  created TEXT NOT NULL,
+  updated TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS patches_updated ON patches(updated);
+CREATE INDEX IF NOT EXISTS patches_account ON patches(account);
+CREATE TABLE IF NOT EXISTS patch_reports (
+  patch TEXT NOT NULL REFERENCES patches(id) ON DELETE CASCADE,
+  map TEXT NOT NULL,
+  report TEXT NOT NULL,
+  created TEXT NOT NULL,
+  PRIMARY KEY (patch, map)
+);
 `;
 
 export function openDb(dataDir: string): Db {
@@ -492,4 +527,110 @@ export function setMapReportDone(db: Db, id: string, done: boolean): boolean {
 
 export function deleteMapReport(db: Db, id: string): boolean {
   return db.prepare('DELETE FROM map_reports WHERE id = ?').run(id).changes > 0;
+}
+
+// ---------------------------------------------------------------- patches (the world editor's)
+
+export interface PatchRow {
+  /** the patch's own id (the document's `id`) */
+  id: string;
+  /** the name of its file in `patches/` of the data directory (not the id: ids differ by case only, file systems may not) */
+  file: string;
+  account: string | null;
+  title: string;
+  author: string;
+  region: string;
+  game: string;
+  licence: string;
+  ops: number;
+  min_x: number | null;
+  min_z: number | null;
+  max_x: number | null;
+  max_z: number | null;
+  bytes: number;
+  sha256: string;
+  /** 1: the FSB1 container (binary sections), 0: JSON text */
+  container: number;
+  /** counts up with every new revision its uploader sends */
+  rev: number;
+  /** 'new' | 'accepted' | 'rejected' | 'applied' */
+  state: string;
+  note: string;
+  created: string;
+  updated: string;
+}
+
+export function insertPatch(db: Db, r: PatchRow): void {
+  db.prepare(`INSERT INTO patches (id, file, account, title, author, region, game, licence, ops, min_x, min_z, max_x, max_z, bytes, sha256,
+      container, rev, state, note, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .run(r.id, r.file, r.account, r.title, r.author, r.region, r.game, r.licence, r.ops, r.min_x, r.min_z, r.max_x, r.max_z, r.bytes,
+      r.sha256, r.container, r.rev, r.state, r.note, r.created, r.updated);
+}
+
+/** A new revision: everything the upload says anew; its review begins again. */
+export function revisePatch(db: Db, r: PatchRow): void {
+  db.prepare(`UPDATE patches SET title = ?, author = ?, region = ?, game = ?, licence = ?, ops = ?, min_x = ?, min_z = ?, max_x = ?,
+      max_z = ?, bytes = ?, sha256 = ?, container = ?, rev = ?, state = 'new', updated = ? WHERE id = ?`)
+    .run(r.title, r.author, r.region, r.game, r.licence, r.ops, r.min_x, r.min_z, r.max_x, r.max_z, r.bytes, r.sha256, r.container,
+      r.rev, r.updated, r.id);
+  db.prepare('DELETE FROM patch_reports WHERE patch = ?').run(r.id);
+}
+
+export function getPatch(db: Db, id: string): PatchRow | null {
+  return (db.prepare('SELECT * FROM patches WHERE id = ?').get(id) as PatchRow | undefined) ?? null;
+}
+
+export function countPatches(db: Db): number {
+  return (db.prepare('SELECT COUNT(*) AS n FROM patches').get() as { n: number }).n;
+}
+
+/** The bytes all kept patches have together. */
+export function patchStoreBytes(db: Db): number {
+  return (db.prepare('SELECT COALESCE(SUM(bytes), 0) AS n FROM patches').get() as { n: number }).n;
+}
+
+export interface PatchQuery {
+  region?: string;
+  state?: string;
+  account?: string;
+  /** only patches whose box meets this one: [minX, minZ, maxX, maxZ] */
+  bbox?: [number, number, number, number];
+  limit: number;
+}
+
+/** Newest first (by the last revision). */
+export function queryPatches(db: Db, q: PatchQuery): PatchRow[] {
+  const where: string[] = [];
+  const args: (string | number)[] = [];
+  if (q.region !== undefined) { where.push('region = ?'); args.push(q.region); }
+  if (q.state !== undefined) { where.push('state = ?'); args.push(q.state); }
+  if (q.account !== undefined) { where.push('account = ?'); args.push(q.account); }
+  if (q.bbox) { where.push('max_x >= ? AND max_z >= ? AND min_x <= ? AND min_z <= ?'); args.push(...q.bbox); }
+  const sql = `SELECT * FROM patches ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY updated DESC, id LIMIT ?`;
+  return db.prepare(sql).all(...args, q.limit) as unknown as PatchRow[];
+}
+
+export function setPatchState(db: Db, id: string, state: string | undefined, note: string | undefined): boolean {
+  const r = getPatch(db, id);
+  if (!r) return false;
+  db.prepare('UPDATE patches SET state = ?, note = ? WHERE id = ?').run(state ?? r.state, note ?? r.note, id);
+  return true;
+}
+
+export function deletePatchRow(db: Db, id: string): boolean {
+  db.prepare('DELETE FROM patch_reports WHERE patch = ?').run(id);
+  return db.prepare('DELETE FROM patches WHERE id = ?').run(id).changes > 0;
+}
+
+export function putPatchReport(db: Db, patch: string, map: string, report: string): void {
+  db.prepare(`INSERT INTO patch_reports (patch, map, report, created) VALUES (?, ?, ?, ?)
+    ON CONFLICT(patch, map) DO UPDATE SET report = excluded.report, created = excluded.created`).run(patch, map, report, now());
+}
+
+/** The report for one build of a map; without `map`: the newest one. */
+export function getPatchReport(db: Db, patch: string, map?: string): { map: string; report: string; created: string } | null {
+  const row = map === undefined
+    ? db.prepare('SELECT map, report, created FROM patch_reports WHERE patch = ? ORDER BY created DESC LIMIT 1').get(patch)
+    : db.prepare('SELECT map, report, created FROM patch_reports WHERE patch = ? AND map = ?').get(patch, map);
+  return (row as { map: string; report: string; created: string } | undefined) ?? null;
 }

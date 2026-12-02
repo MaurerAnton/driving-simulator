@@ -68,6 +68,30 @@ Capability `mapReports` (servers that do not list it have no such endpoint – t
 - Admin: `GET /api/v1/map-reports?region=&category=&done=0|1&limit=` → `{"reports": […], "total": n}` (newest first),
   `GET /api/v1/map-reports/<id>`, `PATCH` `{"done": bool}`, `DELETE`. CLI: `reports`, `reports done <id>`, `reports delete <id>`.
 
+## Patches of the world editor
+Capability `patches` (servers that do not list it have no such endpoint – the game keeps its patches on the device
+and hands them out as files). A patch is one file: the document as JSON text (`*.fspatch.json`) or the game's
+container (`*.fspatch`: `"FSB1" | u32 length | the same JSON | binary sections`), either possibly gzipped; the format
+is described in `docs/EDITOR.md` (section 3) of the C++ port.
+- `POST /api/v1/patches` (multipart: `meta` = JSON `{"id": "<the patch's id>", "title"?, "region"?: "<region id, ''
+  the site's map>", "game"?: "<game version>", "licence": "CC0-1.0", "ops"?: n, "bytes"?: n, "sha256"?: "<hex>"}`,
+  `file` = the patch) → 201 `{"patch": {…}}`. No account needed (a token, if sent, is recorded as the uploader). The
+  same file under the same `id` again → 200 with the kept patch (a retried upload is kept once). Another file under
+  the same `id` from the same account → 200 `{"patch": {…}, "revised": true}`: a new **revision** (the file is
+  replaced, `revision` counts up, the state is `new` again); from anybody else – and for a patch sent without an
+  account – 409 `id_taken`.
+- `GET /api/v1/patches?mine=1` (account) → `{"patches": […], "total": n}`: one's own uploads and their state.
+- `GET /api/v1/patches/applied?region=` (anyone) → `{"patches": [{"id", "title", "author", "region", "revision",
+  "updated"}]}`: the patches in state `applied` – for credits, and for the game to say "this is part of the map now".
+- `GET /api/v1/patches/<id>` → `{"patch": {…}}`, `GET /api/v1/patches/<id>/file` → the bytes as they were sent
+  (`application/octet-stream`), `GET /api/v1/patches/<id>/report?map=<the map's meta.generated>` → `{"report": "<text>",
+  "map", "created"}` (without `map`: the newest): for the admin and the patch's uploader; 404 for everybody else.
+- Admin: `GET /api/v1/patches?region=&state=new|accepted|rejected|applied&bbox=minX,minZ,maxX,maxZ&limit=` →
+  `{"patches": […], "total": n}` (newest revision first), `PATCH /api/v1/patches/<id>` `{"state"?, "note"?}`,
+  `PUT /api/v1/patches/<id>/report?map=…` (body: the text `patchtool check` printed), `DELETE /api/v1/patches/<id>`.
+  CLI: `patches`, `patches get <id> [-o file]`, `patches state <id> <state> [note]`, `patches report <id> <map>
+  [file]`, `patches delete <id>`.
+
 ## Details (server 1.0.0)
 
 Everything below is what server 1.0.0 does beyond the summary above; all of it is compatible with it (extra fields,
@@ -120,6 +144,27 @@ oldest items are dropped. At most 100 kinds per account.
 "category", "note", "version", "time", "created", "done"}`. At most `FAHRSIM_MAP_REPORTS_PER_HOUR` (default 60) per
 hour and account, or per IP address without a token (429 `rate_limited`); the server keeps at most 20000 (503
 `reports_full` beyond – the admin deletes those dealt with). `limit` 1–1000, default 200.
+
+**Patches.** (Added after server 1.0.0, on branch `server/patches`.) `info` also carries `limits.patchBytes`
+(`FAHRSIM_PATCH_BYTES`, default 33 554 432), `limits.patchOps` (50 000) and `patchLicences` (`FAHRSIM_PATCH_LICENCES`,
+default `CC0-1.0`: the licences the *edits* of a patch may be put under; `meta.licence` must be one of them, else 422
+`licence_required` – the game asks the player once before the first upload). The server keeps the file byte for byte
+and checks: the upload is multipart with `meta` and `file` (400 `bad_upload`, `bad_meta`); the file is at most
+`patchBytes` (413 `too_large`); it is a patch – JSON or container, gunzipped to at most four times `patchBytes` –
+with `"fspatch"` ≤ 1 (422 `unsupported_format` above), an `id` of 8–40 of `A-Za-z0-9_-`, 1…`patchOps` operations
+(422 `too_many_ops`) each with a verb `op` and objects where objects belong (422 `bad_patch` for anything else);
+every entry of `assets` names a licence (`licence` as a string or `{"spdx": …}`; 422 `asset_without_licence`) and
+assets carried in the file need the container; `meta.id`, and where given `meta.ops`, `meta.bytes`, `meta.sha256`,
+are what the file is (422 `not_as_declared`). At most `FAHRSIM_PATCHES_PER_HOUR` (default 20) uploads per account
+(without a token: per IP address; 0 switches uploads off) → 429 `rate_limited` (an upload sent again is answered
+without counting); all kept patches together at most `FAHRSIM_PATCH_STORE_BYTES` (default 5 GB) → 503
+`patches_full`. Patch object: `{"id", "account": id | null, "accountName": name | null, "title", "author", "region",
+"game", "licence", "ops", "box": [minX, minZ, maxX, maxZ] | null, "bytes", "sha256", "file": "<name to save it as>",
+"revision", "state": "new"|"accepted"|"rejected"|"applied", "note": "<the admin's>", "created", "updated"}`. `title`
+≤ 120, `region` ≤ 64, `game` ≤ 32, the admin's `note` ≤ 1000 characters; a report ≤ 512 KB of text, kept per patch
+and map build and dropped when a new revision arrives. Deleting an account keeps its patches (without the account).
+The admin's way from there: `patches get <id>` → `patchtool apply --map <map folder> <file>` of the port (it checks
+the patch against the map and lists it in the map's index) → `patches state <id> applied`.
 
 **Sessions.** Making one needs an account. `maxPlayers` 2…`limits.sessionPlayers` (default the limit); `guests` (default
 false) lets guests in (if the admin's `guests` setting allows), `keep` (default false) keeps the session when the host

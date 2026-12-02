@@ -48,6 +48,14 @@ export interface Config {
   uploadsPerHour: number;
   /** Map reports per hour and account (or IP address, without a token). */
   mapReportsPerHour: number;
+  /** Patches of the world editor per hour and account (or IP address, without a token). */
+  patchesPerHour: number;
+  /** Largest patch file (bytes). */
+  patchBytes: number;
+  /** All kept patches together (bytes); beyond, new ones are refused. */
+  patchStoreBytes: number;
+  /** The licences an uploaded patch may put its edits under (SPDX ids). */
+  patchLicences: string[];
   /** Largest JSON request body (bytes). */
   jsonBytes: number;
   /** Minutes until an empty multiplayer session ends. */
@@ -115,6 +123,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, over: Partial<C
     registrationsPerHour: num(env, 'FAHRSIM_REGISTRATIONS_PER_HOUR', 5, 0, 100_000),
     uploadsPerHour: num(env, 'FAHRSIM_UPLOADS_PER_HOUR', 120, 0, 100_000),
     mapReportsPerHour: num(env, 'FAHRSIM_MAP_REPORTS_PER_HOUR', 60, 0, 100_000),
+    patchesPerHour: num(env, 'FAHRSIM_PATCHES_PER_HOUR', 20, 0, 100_000),
+    patchBytes: num(env, 'FAHRSIM_PATCH_BYTES', 32 * 1024 * 1024, 1024, 256 * 1024 * 1024),
+    patchStoreBytes: num(env, 'FAHRSIM_PATCH_STORE_BYTES', 5 * 1024 * 1024 * 1024, 0, 1024 * 1024 * 1024 * 1024),
+    patchLicences: (env.FAHRSIM_PATCH_LICENCES ?? 'CC0-1.0').split(',').map((x) => x.trim()).filter(Boolean),
     jsonBytes: num(env, 'FAHRSIM_JSON_BYTES', 1_200_000, 1024, 64 * 1024 * 1024),
     sessionEmptyMinutes: num(env, 'FAHRSIM_SESSION_EMPTY_MINUTES', 30, 1, 24 * 60),
     wsPerIp: num(env, 'FAHRSIM_WS_PER_IP', 8, 1, 10_000),

@@ -39,6 +39,10 @@ Im Spiel den Server `http://localhost:8080` eintragen und mit dem Token anmelden
 | `FAHRSIM_REGISTRATIONS_PER_HOUR` | `5` | neue Konten je Stunde und IP |
 | `FAHRSIM_UPLOADS_PER_HOUR` | `120` | Bilder je Stunde und Konto |
 | `FAHRSIM_MAP_REPORTS_PER_HOUR` | `60` | Kartenfehler-Meldungen je Stunde und Konto (ohne Konto: je IP) |
+| `FAHRSIM_PATCHES_PER_HOUR` | `20` | Patches des Welt-Editors je Stunde und Konto (ohne Konto: je IP; `0` schaltet das Hochladen ab) |
+| `FAHRSIM_PATCH_BYTES` | `33554432` | größte Patch-Datei (32 MB) |
+| `FAHRSIM_PATCH_STORE_BYTES` | `5368709120` | alle aufbewahrten Patches zusammen (5 GB), darüber `503 patches_full` |
+| `FAHRSIM_PATCH_LICENCES` | `CC0-1.0` | Lizenzen (SPDX, mit Komma getrennt), unter die ein hochgeladener Patch seine Änderungen stellen darf |
 | `FAHRSIM_WS_PER_IP` | `8` | gleichzeitige WebSockets je IP |
 | `FAHRSIM_JSON_BYTES` | `1200000` | größter JSON-Rumpf |
 | `FAHRSIM_SOURCE_URL` | Projekt auf GitHub | Quelltext-Adresse (AGPL § 13) – bei eigener veränderter Fassung setzen |
@@ -60,6 +64,9 @@ node src/cli.ts image import pano.jpg --owner Anna --lat 51.2563 --lon 9.4181 --
 node src/cli.ts sessions
 node src/cli.ts reports --open                # gemeldete Kartenfehler, die neuesten zuerst
 node src/cli.ts reports done <id>             # als erledigt markieren
+node src/cli.ts patches --state new           # Patches des Welt-Editors, die neuesten zuerst
+node src/cli.ts patches get <id> -o p.fspatch.json   # Datei holen, dann: patchtool apply --map <Kartenordner> p.fspatch.json
+node src/cli.ts patches state <id> applied    # new | accepted | rejected | applied (mit Notiz dahinter)
 ```
 
 Mit Docker: `docker compose exec fahrsim node src/cli.ts …`.
@@ -162,7 +169,7 @@ your modified source), `FAHRSIM_LOG` (`quiet`). Registration, guests, motd and o
 
 `node src/cli.ts help` lists everything: accounts (create with `--admin` / `--token <custom>`, list, show, token,
 revoke by prefix, admin on/off, disable, rename, delete), settings, image import/list/delete, sessions list/end,
-map reports (`reports [--open] [--region <id>]`, `reports done <id> [on|off]`, `reports delete <id>`). With
+map reports (`reports [--open] [--region <id>]`, `reports done <id> [on|off]`, `reports delete <id>`), the world editor's patches (`patches [--state …] [--region <id>]`, `patches get <id> [-o file]`, `patches state <id> <state> [note]`, `patches report <id> <map> [file]`, `patches delete <id>`). With
 Docker: `docker compose exec fahrsim node src/cli.ts …`.
 
 ## Running it on your own VPS

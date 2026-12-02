@@ -19,7 +19,7 @@ import {
   deleteMapReport, deleteProgress, getAccount, getImage, getMapReport, getProgress, getSettings, insertMapReport,
   insertSession, listAccounts, listProgress, listTokens, mapReportByClient, now, openDb, putProgress, putSettings,
   queryImages, queryMapReports, revokeTokens, sessionByCode, setMapReportDone, tokenRow, touchToken, updateAccount,
-  updateImage,
+  updateImage, countPatches, deletePatchRow, getPatch, getPatchReport, patchStoreBytes, putPatchReport, queryPatches, setPatchState,
 } from './db.ts';
 import {
   ApiError, bad, clientIp, corsHeaders, forbidden, notFound, numIn, optBool, optNum, originAllowed, readBody, readJson,
@@ -27,6 +27,10 @@ import {
 } from './http.ts';
 import { boundaryOf, MultipartError, parseMultipart } from './multipart.ts';
 import { Hub, sessionJson, WS_MAX_MESSAGE } from './multiplayer.ts';
+import {
+  appliedJson, inspectPatch, knownPatch, parsePatchMeta, PATCH_ID_RE, PATCH_MAP_RE, PATCH_NOTE, PATCH_OPS, PATCH_REPORT_BYTES,
+  PATCH_STATES, patchFileName, patchJson, readPatchFile, removePatchFile, sha256Hex, storePatch,
+} from './patches.ts';
 import { perHour, perMinute } from './ratelimit.ts';
 import {
   addToken, createAccount, imageJson, MAP_REPORT_CATEGORIES, MAP_REPORT_NOTE, mapReportJson, parseImageMeta,
@@ -98,9 +102,10 @@ export function createApp(config: Config): App {
   const uploadLimit = perHour(config.uploadsPerHour);
   const sessionLimit = perHour(30);
   const mapReportLimit = perHour(config.mapReportsPerHour);
+  const patchLimit = perHour(config.patchesPerHour);
   const wsPerIp = new Map<string, number>();
   const sweeper = setInterval(() => {
-    for (const l of [ipLimit, tokenLimit, authFailLimit, registerLimit, uploadLimit, sessionLimit, mapReportLimit]) l.sweep();
+    for (const l of [ipLimit, tokenLimit, authFailLimit, registerLimit, uploadLimit, sessionLimit, mapReportLimit, patchLimit]) l.sweep();
   }, 60_000);
   sweeper.unref();
 
@@ -177,12 +182,13 @@ export function createApp(config: Config): App {
       const s = settings();
       return json(c, 200, {
         name: 'Fahrsim Baunatal server', server: SERVER_VERSION, api: 1,
-        capabilities: ['accounts', 'images', 'images360', 'progress', 'multiplayer', 'mapReports'],
+        capabilities: ['accounts', 'images', 'images360', 'progress', 'multiplayer', 'mapReports', 'patches'],
         limits: {
           imageBytes: config.imageBytes, thumbBytes: config.thumbBytes, thumbSide: 1024, sessionPlayers: config.sessionPlayers,
           progressBytes: PROGRESS_BYTES, chatLength: 300, stateHz: 15, wsMessageBytes: WS_MAX_MESSAGE,
-          mapReportNote: MAP_REPORT_NOTE,
+          mapReportNote: MAP_REPORT_NOTE, patchBytes: config.patchBytes, patchOps: PATCH_OPS,
         },
+        patchLicences: config.patchLicences,
         registration: s.registration, guests: s.guests, motd: s.motd, source: SOURCE_URL,
       });
     }
@@ -535,7 +541,140 @@ export function createApp(config: Config): App {
       }
       throw notFound();
     }
+
+    // patches of the world editor: anybody may send one, its uploader sees his own, the admin reviews them
+    if (p[0] === 'patches') {
+      if (at('patches') && method === 'POST') return uploadPatch(c);
+      if (at('patches', 'applied') && method === 'GET') {
+        const rows = queryPatches(db, { region: url.searchParams.get('region') ?? undefined, state: 'applied', limit: 5000 });
+        return json(c, 200, { patches: rows.map(appliedJson) });
+      }
+      if (at('patches') && method === 'GET') {
+        const q = url.searchParams;
+        const names = new Map<string, string>();
+        if (q.get('mine') === '1') {
+          const a = need(c);
+          const rows = queryPatches(db, { account: a.id, limit: 1000 });
+          return json(c, 200, { patches: rows.map((r) => patchJson(db, r, names)), total: rows.length });
+        }
+        needAdmin(c);
+        const state = q.get('state') ?? undefined;
+        if (state !== undefined && !(PATCH_STATES as readonly string[]).includes(state)) throw bad(`state must be one of ${PATCH_STATES.join(', ')}`);
+        let bbox: [number, number, number, number] | undefined;
+        if (q.has('bbox')) {
+          const b = (q.get('bbox') ?? '').split(',').map(Number);
+          if (b.length !== 4 || b.some((x) => !Number.isFinite(x)) || b[0] > b[2] || b[1] > b[3]) throw bad('bbox must be minX,minZ,maxX,maxZ');
+          bbox = [b[0], b[1], b[2], b[3]];
+        }
+        const limit = q.has('limit') ? numIn(Number(q.get('limit')), 'limit', 1, 1000) : 200;
+        const rows = queryPatches(db, { region: q.get('region') ?? undefined, state, bbox, limit: Math.floor(limit) });
+        return json(c, 200, { patches: rows.map((r) => patchJson(db, r, names)), total: countPatches(db) });
+      }
+      if (p.length === 2 || p.length === 3) {
+        // (nobody but its uploader and the admin learns whether an id exists)
+        const a = need(c);
+        const r = PATCH_ID_RE.test(p[1]) ? getPatch(db, p[1]) : null;
+        if (!r || (!a.admin && r.account !== a.id)) throw notFound('no such patch');
+        if (at('patches', '*') && method === 'GET') return json(c, 200, { patch: patchJson(db, r) });
+        if (at('patches', '*', 'file') && method === 'GET') {
+          const data = readPatchFile(config.dataDir, r);
+          if (!data) throw notFound('the file of this patch is missing');
+          // (the bytes as they came – JSON text, a container, either gzipped: never a type a browser would show)
+          return sendBytes(c.res, 'application/octet-stream', data, {
+            'Content-Disposition': `attachment; filename="${patchFileName(r)}"`, 'Cache-Control': 'private, no-store', ...c.cors,
+          });
+        }
+        if (at('patches', '*', 'report')) {
+          const mapQ = url.searchParams.get('map');
+          if (mapQ !== null && !PATCH_MAP_RE.test(mapQ)) throw bad('map must name a build of a map (its meta.generated)');
+          if (method === 'GET') {
+            const rep = getPatchReport(db, r.id, mapQ ?? undefined);
+            if (!rep) throw notFound('no report is kept for this patch');
+            return json(c, 200, { report: rep.report, map: rep.map, created: rep.created });
+          }
+          if (method === 'PUT') {
+            needAdmin(c);
+            if (mapQ === null) throw bad('map is required');
+            const text = (await readBody(req, PATCH_REPORT_BYTES)).toString('utf8');
+            putPatchReport(db, r.id, mapQ, text);
+            return json(c, 200, { stored: true });
+          }
+        }
+        if (at('patches', '*') && method === 'PATCH') {
+          needAdmin(c);
+          const body = await readJson(req, 8192);
+          if (body.state !== undefined && (typeof body.state !== 'string' || !(PATCH_STATES as readonly string[]).includes(body.state))) {
+            throw bad(`state must be one of ${PATCH_STATES.join(', ')}`);
+          }
+          if (body.note !== undefined && (typeof body.note !== 'string' || body.note.length > PATCH_NOTE)) throw bad(`note may have at most ${PATCH_NOTE} characters`);
+          setPatchState(db, r.id, body.state as string | undefined, body.note as string | undefined);
+          return json(c, 200, { patch: patchJson(db, getPatch(db, r.id)!) });
+        }
+        if (at('patches', '*') && method === 'DELETE') {
+          needAdmin(c);
+          deletePatchRow(db, r.id);
+          removePatchFile(config.dataDir, r);
+          return json(c, 200, { deleted: true });
+        }
+      }
+      throw notFound();
+    }
     throw notFound();
+  }
+
+  async function uploadPatch(c: Ctx): Promise<void> {
+    const boundary = boundaryOf(c.req.headers['content-type']);
+    if (!boundary) throw bad('the upload must be multipart/form-data', 'bad_upload');
+    if (uploadsRunning >= MAX_PARALLEL_UPLOADS) {
+      c.req.resume();
+      throw new ApiError(503, 'busy', 'the server is busy with other uploads, try again in a moment');
+    }
+    uploadsRunning++;
+    let body: Buffer;
+    try {
+      body = await readBody(c.req, config.patchBytes + 64 * 1024);
+    } finally {
+      uploadsRunning--;
+    }
+    let parts;
+    try {
+      parts = parseMultipart(body, boundary);
+    } catch (e) {
+      if (e instanceof MultipartError) throw bad(e.message, 'bad_upload');
+      throw e;
+    }
+    const file = parts.find((x) => x.name === 'file');
+    const metaPart = parts.find((x) => x.name === 'meta');
+    if (!file || !file.data.length) throw bad('the part "file" is missing', 'bad_upload');
+    if (!metaPart) throw bad('the part "meta" is missing', 'bad_upload');
+    if (file.data.length > config.patchBytes) throw new ApiError(413, 'too_large', `a patch may have at most ${config.patchBytes} bytes`);
+    let metaJson: unknown;
+    try {
+      metaJson = JSON.parse(metaPart.data.toString('utf8'));
+    } catch {
+      throw bad('meta is not valid JSON', 'bad_meta');
+    }
+    const meta = parsePatchMeta(metaJson);
+    const sha = sha256Hex(file.data);
+    const account = c.account?.id ?? null;
+    // (sent again – the game did not hear the answer: the kept one, and no limit is counted)
+    const known = knownPatch(db, meta.id, sha, account);
+    if (known.same) return json(c, 200, { patch: patchJson(db, known.same) });
+    if (config.patchesPerHour === 0 || !patchLimit.take(c.account ? c.account.id : 'ip:' + c.ip)) {
+      throw new ApiError(429, 'rate_limited', 'too many patches, try again later');
+    }
+    if (!config.patchLicences.includes(meta.licence)) {
+      throw new ApiError(422, 'licence_required', `the edits of a patch must be put under one of: ${config.patchLicences.join(', ')}`);
+    }
+    if (meta.bytes !== null && meta.bytes !== file.data.length) throw new ApiError(422, 'not_as_declared', 'the file has not the size meta says');
+    if (meta.sha256 !== null && meta.sha256 !== sha) throw new ApiError(422, 'not_as_declared', 'the file has not the hash meta says');
+    const facts = inspectPatch(file.data, config.patchBytes * 4);
+    if (facts.id !== meta.id) throw new ApiError(422, 'not_as_declared', 'the file is a patch of another id than meta says');
+    if (meta.ops !== null && meta.ops !== facts.ops) throw new ApiError(422, 'not_as_declared', 'the file has not the number of operations meta says');
+    const kept = patchStoreBytes(db) - (known.revises ? known.revises.bytes : 0);
+    if (kept + file.data.length > config.patchStoreBytes) throw new ApiError(503, 'patches_full', 'the server keeps no more patches for now');
+    const stored = storePatch(db, config.dataDir, account, meta, facts, file.data, sha, known.revises);
+    return json(c, stored.what === 'created' ? 201 : 200, { patch: patchJson(db, stored.row), revised: stored.what === 'revised' });
   }
 
   async function uploadImage(c: Ctx): Promise<void> {

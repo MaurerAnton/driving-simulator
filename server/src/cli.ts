@@ -10,13 +10,14 @@
  * Tokens are printed once, when they are made; they cannot be shown again.
  */
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { loadConfig } from './config.ts';
 import {
   type Db, countAdmins, deleteAccount, deleteImageRow, deleteMapReport, endSession, findAccount, getImage, getSettings,
   listAccounts, listTokens, liveSessions, openDb, putSettings, queryImages, queryMapReports, revokeTokens,
-  setMapReportDone, updateAccount,
+  setMapReportDone, updateAccount, deletePatchRow, getPatch, getPatchReport, putPatchReport, queryPatches, setPatchState,
 } from './db.ts';
+import { PATCH_MAP_RE, PATCH_REPORT_BYTES, PATCH_STATES, patchFileName, readPatchFile, removePatchFile } from './patches.ts';
 import { ApiError } from './http.ts';
 import {
   addToken, createAccount, parseImageMeta, removeImageFiles, removeImageFilesById, storeImage, validName,
@@ -49,6 +50,12 @@ const HELP = `Fahrsim Baunatal server – admin commands
   reports [--open] [--region <id>] [--limit <n>]       map reports sent from the game, newest first
   reports done <id> [on|off]                           mark one as dealt with (or open again)
   reports delete <id>
+  patches [--state new|accepted|rejected|applied] [--region <id>] [--limit <n>]
+                                                       patches of the world editor sent from the game, newest first
+  patches get <id> [-o <file>]                         write a patch's file (default: its own name, here)
+  patches state <id> new|accepted|rejected|applied [note …]
+  patches report <id> <map build> [<file>]             keep (or, without a file, print) what "patchtool check" said
+  patches delete <id>
 
 Configuration as for the server: FAHRSIM_DATA (data directory), FAHRSIM_PEPPER.`;
 
@@ -239,6 +246,58 @@ function run(argv: string[]): void {
       }
       if (sub === 'delete') {
         if (!id || !deleteMapReport(db, id)) fail('no such report');
+        console.log('deleted');
+        return;
+      }
+      break;
+    }
+    case 'patches': {
+      const a0 = argv.slice(1);
+      // (-o as --out)
+      const r0 = parseArgs(a0.map((x) => (x === '-o' ? '--out' : x)), []);
+      const [sub, id, ...more] = r0.pos;
+      if (!sub) {
+        if (r0.opt.state !== undefined && !(PATCH_STATES as readonly string[]).includes(r0.opt.state)) fail(`--state: one of ${PATCH_STATES.join(', ')}`);
+        for (const r of queryPatches(db, { region: r0.opt.region, state: r0.opt.state, limit: Number(r0.opt.limit ?? 1000) })) {
+          console.log(`${r.id}  ${r.state}  rev ${r.rev}  ${r.ops} ops  ${r.bytes} B  ${r.region || '(site map)'}  ${r.game}  ${r.updated}  ${r.author || '-'}  ${r.title}`);
+        }
+        return;
+      }
+      const row = id ? getPatch(db, id) : null;
+      if (!row) return fail('no such patch');
+      if (sub === 'get') {
+        const data = readPatchFile(config.dataDir, row);
+        if (!data) return fail('the file of this patch is missing');
+        const out = r0.opt.out ?? patchFileName(row);
+        writeFileSync(out, data);
+        console.log(`${out}  (${data.length} bytes, sha256 ${row.sha256})`);
+        return;
+      }
+      if (sub === 'state') {
+        const state = more[0];
+        if (!state || !(PATCH_STATES as readonly string[]).includes(state)) fail(`say one of ${PATCH_STATES.join(', ')}`);
+        setPatchState(db, row.id, state, more.length > 1 ? more.slice(1).join(' ') : undefined);
+        console.log('changed');
+        return;
+      }
+      if (sub === 'report') {
+        const map = more[0];
+        if (!map || !PATCH_MAP_RE.test(map)) fail('which build of the map? (its meta.generated)');
+        if (more[1] === undefined) {
+          const rep = getPatchReport(db, row.id, map);
+          if (!rep) return fail('no report is kept for this patch and map');
+          process.stdout.write(rep.report);
+          return;
+        }
+        const text = readFileSync(more[1], 'utf8');
+        if (Buffer.byteLength(text) > PATCH_REPORT_BYTES) fail(`a report may have at most ${PATCH_REPORT_BYTES} bytes`);
+        putPatchReport(db, row.id, map, text);
+        console.log('stored');
+        return;
+      }
+      if (sub === 'delete') {
+        deletePatchRow(db, row.id);
+        removePatchFile(config.dataDir, row);
         console.log('deleted');
         return;
       }
