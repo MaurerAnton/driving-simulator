@@ -1,5 +1,5 @@
 {
-  "latest": "bayern-starnberg",
+  "latest": "bayern-weilheim",
   "regions": [
     {
       "id": "suedwest",
@@ -11711,6 +11711,20 @@
       "map": "regions/bayern-starnberg/map.json",
       "tiles": [
         "917.tar"
+      ]
+    },
+    {
+      "id": "bayern-weilheim",
+      "name": "Weilheim",
+      "box": [
+        126000,
+        370000,
+        141000,
+        385000
+      ],
+      "map": "regions/bayern-weilheim/map.json",
+      "tiles": [
+        "918.tar"
       ]
     }
   ]
