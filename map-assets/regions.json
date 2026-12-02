@@ -1,5 +1,5 @@
 {
-  "latest": "nrw-radevormwald",
+  "latest": "nrw-verl",
   "regions": [
     {
       "id": "suedwest",
@@ -11683,6 +11683,20 @@
       "map": "regions/nrw-luedinghausen/map.json",
       "tiles": [
         "915.tar"
+      ]
+    },
+    {
+      "id": "nrw-verl",
+      "name": "Verl",
+      "box": [
+        -69000,
+        -78000,
+        -54000,
+        -63000
+      ],
+      "map": "regions/nrw-verl/map.json",
+      "tiles": [
+        "916.tar"
       ]
     }
   ]
