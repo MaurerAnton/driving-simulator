@@ -1,5 +1,5 @@
 {
-  "latest": "hamburg-neugraben-fischbek",
+  "latest": "nrw-overath",
   "regions": [
     {
       "id": "suedwest",
@@ -11249,6 +11249,286 @@
       "map": "regions/nrw-hamminkeln/map.json",
       "tiles": [
         "884.tar"
+      ]
+    },
+    {
+      "id": "nrw-overath",
+      "name": "Overath",
+      "box": [
+        -156000,
+        27000,
+        -141000,
+        42000
+      ],
+      "map": "regions/nrw-overath/map.json",
+      "tiles": [
+        "885.tar"
+      ]
+    },
+    {
+      "id": "nrw-petershagen",
+      "name": "Petershagen",
+      "box": [
+        -38000,
+        -132000,
+        -23000,
+        -117000
+      ],
+      "map": "regions/nrw-petershagen/map.json",
+      "tiles": [
+        "886.tar"
+      ]
+    },
+    {
+      "id": "bw-wangen",
+      "name": "Wangen",
+      "box": [
+        27000,
+        388000,
+        42000,
+        403000
+      ],
+      "map": "regions/bw-wangen/map.json",
+      "tiles": [
+        "887.tar"
+      ]
+    },
+    {
+      "id": "bayern-landsberg-am-lech",
+      "name": "Landsberg am Lech",
+      "box": [
+        105000,
+        347000,
+        120000,
+        362000
+      ],
+      "map": "regions/bayern-landsberg-am-lech/map.json",
+      "tiles": [
+        "888.tar"
+      ]
+    },
+    {
+      "id": "saarland-sankt-wendel",
+      "name": "Sankt Wendel",
+      "box": [
+        -168000,
+        190000,
+        -153000,
+        203000
+      ],
+      "map": "regions/saarland-sankt-wendel/map.json",
+      "tiles": [
+        "889.tar"
+      ]
+    },
+    {
+      "id": "nrw-luebbecke",
+      "name": "Lübbecke",
+      "box": [
+        -62000,
+        -125000,
+        -47000,
+        -110000
+      ],
+      "map": "regions/nrw-luebbecke/map.json",
+      "tiles": [
+        "890.tar"
+      ]
+    },
+    {
+      "id": "bayern-lauf-an-der-pegnitz",
+      "name": "Lauf an der Pegnitz",
+      "box": [
+        130000,
+        183000,
+        145000,
+        198000
+      ],
+      "map": "regions/bayern-lauf-an-der-pegnitz/map.json",
+      "tiles": [
+        "891.tar"
+      ]
+    },
+    {
+      "id": "nrw-espelkamp",
+      "name": "Espelkamp",
+      "box": [
+        -61000,
+        -133000,
+        -46000,
+        -118000
+      ],
+      "map": "regions/nrw-espelkamp/map.json",
+      "tiles": [
+        "892.tar"
+      ]
+    },
+    {
+      "id": "nrw-wiehl",
+      "name": "Wiehl",
+      "box": [
+        -137000,
+        25000,
+        -122000,
+        40000
+      ],
+      "map": "regions/nrw-wiehl/map.json",
+      "tiles": [
+        "893.tar"
+      ]
+    },
+    {
+      "id": "nrw-rheinbach",
+      "name": "Rheinbach",
+      "box": [
+        -181000,
+        60000,
+        -166000,
+        75000
+      ],
+      "map": "regions/nrw-rheinbach/map.json",
+      "tiles": [
+        "894.tar"
+      ]
+    },
+    {
+      "id": "nrw-schmallenberg",
+      "name": "Schmallenberg",
+      "box": [
+        -85000,
+        3000,
+        -70000,
+        18000
+      ],
+      "map": "regions/nrw-schmallenberg/map.json",
+      "tiles": [
+        "895.tar"
+      ]
+    },
+    {
+      "id": "bayern-zirndorf",
+      "name": "Zirndorf",
+      "box": [
+        106000,
+        192000,
+        121000,
+        207000
+      ],
+      "map": "regions/bayern-zirndorf/map.json",
+      "tiles": [
+        "896.tar"
+      ]
+    },
+    {
+      "id": "nrw-olpe",
+      "name": "Olpe",
+      "box": [
+        -116000,
+        17000,
+        -101000,
+        32000
+      ],
+      "map": "regions/nrw-olpe/map.json",
+      "tiles": [
+        "897.tar"
+      ]
+    },
+    {
+      "id": "lsa-aschersleben",
+      "name": "Aschersleben",
+      "box": [
+        134000,
+        -66000,
+        149000,
+        -51000
+      ],
+      "map": "regions/lsa-aschersleben/map.json",
+      "tiles": [
+        "898.tar"
+      ]
+    },
+    {
+      "id": "niedersachsen-helmstedt",
+      "name": "Helmstedt",
+      "box": [
+        102000,
+        -118000,
+        115000,
+        -103000
+      ],
+      "map": "regions/niedersachsen-helmstedt/map.json",
+      "tiles": [
+        "899.tar"
+      ]
+    },
+    {
+      "id": "nrw-bad-honnef",
+      "name": "Bad Honnef",
+      "box": [
+        -161000,
+        59000,
+        -146000,
+        72000
+      ],
+      "map": "regions/nrw-bad-honnef/map.json",
+      "tiles": [
+        "900.tar"
+      ]
+    },
+    {
+      "id": "bw-mosbach",
+      "name": "Mosbach",
+      "box": [
+        -25000,
+        204000,
+        -10000,
+        219000
+      ],
+      "map": "regions/bw-mosbach/map.json",
+      "tiles": [
+        "901.tar"
+      ]
+    },
+    {
+      "id": "bayern-roth",
+      "name": "Roth",
+      "box": [
+        117000,
+        213000,
+        132000,
+        228000
+      ],
+      "map": "regions/bayern-roth/map.json",
+      "tiles": [
+        "902.tar"
+      ]
+    },
+    {
+      "id": "lsa-burg-bei-magdeburg",
+      "name": "Burg bei Magdeburg",
+      "box": [
+        159000,
+        -125000,
+        174000,
+        -110000
+      ],
+      "map": "regions/lsa-burg-bei-magdeburg/map.json",
+      "tiles": [
+        "903.tar"
+      ]
+    },
+    {
+      "id": "nrw-attendorn",
+      "name": "Attendorn",
+      "box": [
+        -112000,
+        6000,
+        -97000,
+        21000
+      ],
+      "map": "regions/nrw-attendorn/map.json",
+      "tiles": [
+        "904.tar"
       ]
     }
   ]
