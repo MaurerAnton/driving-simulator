@@ -1,5 +1,5 @@
 {
-  "latest": "bayern-herzogenaurach",
+  "latest": "nrw-radevormwald",
   "regions": [
     {
       "id": "suedwest",
@@ -11655,6 +11655,34 @@
       "map": "regions/sh-schleswig/map.json",
       "tiles": [
         "913.tar"
+      ]
+    },
+    {
+      "id": "nrw-radevormwald",
+      "name": "Radevormwald",
+      "box": [
+        -150000,
+        -3000,
+        -135000,
+        12000
+      ],
+      "map": "regions/nrw-radevormwald/map.json",
+      "tiles": [
+        "914.tar"
+      ]
+    },
+    {
+      "id": "nrw-luedinghausen",
+      "name": "Lüdinghausen",
+      "box": [
+        -143000,
+        -66000,
+        -128000,
+        -51000
+      ],
+      "map": "regions/nrw-luedinghausen/map.json",
+      "tiles": [
+        "915.tar"
       ]
     }
   ]
