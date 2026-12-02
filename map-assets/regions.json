@@ -1,5 +1,5 @@
 {
-  "latest": "nrw-verl",
+  "latest": "bayern-starnberg",
   "regions": [
     {
       "id": "suedwest",
@@ -11697,6 +11697,20 @@
       "map": "regions/nrw-verl/map.json",
       "tiles": [
         "916.tar"
+      ]
+    },
+    {
+      "id": "bayern-starnberg",
+      "name": "Starnberg",
+      "box": [
+        139000,
+        351000,
+        154000,
+        366000
+      ],
+      "map": "regions/bayern-starnberg/map.json",
+      "tiles": [
+        "917.tar"
       ]
     }
   ]
