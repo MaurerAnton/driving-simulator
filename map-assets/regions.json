@@ -1,5 +1,5 @@
 {
-  "latest": "norwegen-vossavangen",
+  "latest": "norwegen-vanylven",
   "regions": [
     {
       "id": "suedwest",
@@ -13307,6 +13307,986 @@
       "map": "regions/norwegen-modalen/map.json",
       "tiles": [
         "1031.tar"
+      ]
+    },
+    {
+      "id": "norwegen-vanylven",
+      "name": "Vanylven",
+      "box": [
+        -205000,
+        -1225000,
+        -190000,
+        -1210000
+      ],
+      "map": "regions/norwegen-vanylven/map.json",
+      "tiles": [
+        "1032.tar"
+      ]
+    },
+    {
+      "id": "norwegen-sokndal",
+      "name": "Sokndal",
+      "box": [
+        -190000,
+        -805000,
+        -175000,
+        -790000
+      ],
+      "map": "regions/norwegen-sokndal/map.json",
+      "tiles": [
+        "1033.tar"
+      ]
+    },
+    {
+      "id": "norwegen-bjerkreim",
+      "name": "Bjerkreim",
+      "box": [
+        -190000,
+        -835000,
+        -175000,
+        -820000
+      ],
+      "map": "regions/norwegen-bjerkreim/map.json",
+      "tiles": [
+        "1034.tar"
+      ]
+    },
+    {
+      "id": "norwegen-vaksdal",
+      "name": "Vaksdal",
+      "box": [
+        -190000,
+        -1075000,
+        -175000,
+        -1060000
+      ],
+      "map": "regions/norwegen-vaksdal/map.json",
+      "tiles": [
+        "1035.tar"
+      ]
+    },
+    {
+      "id": "norwegen-sauda",
+      "name": "Sauda",
+      "box": [
+        -175000,
+        -955000,
+        -160000,
+        -940000
+      ],
+      "map": "regions/norwegen-sauda/map.json",
+      "tiles": [
+        "1036.tar"
+      ]
+    },
+    {
+      "id": "norwegen-lund",
+      "name": "Lund",
+      "box": [
+        -175000,
+        -820000,
+        -160000,
+        -805000
+      ],
+      "map": "regions/norwegen-lund/map.json",
+      "tiles": [
+        "1037.tar"
+      ]
+    },
+    {
+      "id": "norwegen-kvinnherad",
+      "name": "Kvinnherad",
+      "box": [
+        -190000,
+        -1000000,
+        -175000,
+        -985000
+      ],
+      "map": "regions/norwegen-kvinnherad/map.json",
+      "tiles": [
+        "1038.tar"
+      ]
+    },
+    {
+      "id": "norwegen-kvamherad",
+      "name": "Kvam herad",
+      "box": [
+        -175000,
+        -1030000,
+        -160000,
+        -1015000
+      ],
+      "map": "regions/norwegen-kvamherad/map.json",
+      "tiles": [
+        "1039.tar"
+      ]
+    },
+    {
+      "id": "norwegen-hoyanger",
+      "name": "Høyanger",
+      "box": [
+        -190000,
+        -1120000,
+        -175000,
+        -1105000
+      ],
+      "map": "regions/norwegen-hoyanger/map.json",
+      "tiles": [
+        "1040.tar"
+      ]
+    },
+    {
+      "id": "norwegen-gjesdal",
+      "name": "Gjesdal",
+      "box": [
+        -175000,
+        -865000,
+        -160000,
+        -850000
+      ],
+      "map": "regions/norwegen-gjesdal/map.json",
+      "tiles": [
+        "1041.tar"
+      ]
+    },
+    {
+      "id": "norwegen-etne",
+      "name": "Etne",
+      "box": [
+        -175000,
+        -970000,
+        -160000,
+        -955000
+      ],
+      "map": "regions/norwegen-etne/map.json",
+      "tiles": [
+        "1042.tar"
+      ]
+    },
+    {
+      "id": "norwegen-orsta",
+      "name": "Ørsta",
+      "box": [
+        -175000,
+        -1240000,
+        -160000,
+        -1225000
+      ],
+      "map": "regions/norwegen-orsta/map.json",
+      "tiles": [
+        "1043.tar"
+      ]
+    },
+    {
+      "id": "norwegen-voss",
+      "name": "Voss",
+      "box": [
+        -160000,
+        -1075000,
+        -145000,
+        -1060000
+      ],
+      "map": "regions/norwegen-voss/map.json",
+      "tiles": [
+        "1044.tar"
+      ]
+    },
+    {
+      "id": "norwegen-volda",
+      "name": "Volda",
+      "box": [
+        -160000,
+        -1225000,
+        -145000,
+        -1210000
+      ],
+      "map": "regions/norwegen-volda/map.json",
+      "tiles": [
+        "1045.tar"
+      ]
+    },
+    {
+      "id": "norwegen-vinje",
+      "name": "Vinje",
+      "box": [
+        -130000,
+        -955000,
+        -115000,
+        -940000
+      ],
+      "map": "regions/norwegen-vinje/map.json",
+      "tiles": [
+        "1046.tar"
+      ]
+    },
+    {
+      "id": "norwegen-vik",
+      "name": "Vik",
+      "box": [
+        -160000,
+        -1090000,
+        -145000,
+        -1075000
+      ],
+      "map": "regions/norwegen-vik/map.json",
+      "tiles": [
+        "1047.tar"
+      ]
+    },
+    {
+      "id": "norwegen-vestnes",
+      "name": "Vestnes",
+      "box": [
+        -145000,
+        -1270000,
+        -130000,
+        -1255000
+      ],
+      "map": "regions/norwegen-vestnes/map.json",
+      "tiles": [
+        "1048.tar"
+      ]
+    },
+    {
+      "id": "norwegen-vennesla",
+      "name": "Vennesla",
+      "box": [
+        -100000,
+        -790000,
+        -85000,
+        -775000
+      ],
+      "map": "regions/norwegen-vennesla/map.json",
+      "tiles": [
+        "1049.tar"
+      ]
+    },
+    {
+      "id": "norwegen-vang",
+      "name": "Vang",
+      "box": [
+        -85000,
+        -1120000,
+        -70000,
+        -1105000
+      ],
+      "map": "regions/norwegen-vang/map.json",
+      "tiles": [
+        "1050.tar"
+      ]
+    },
+    {
+      "id": "norwegen-valle",
+      "name": "Valle",
+      "box": [
+        -115000,
+        -910000,
+        -100000,
+        -895000
+      ],
+      "map": "regions/norwegen-valle/map.json",
+      "tiles": [
+        "1051.tar"
+      ]
+    },
+    {
+      "id": "norwegen-ulvik",
+      "name": "Ulvik",
+      "box": [
+        -145000,
+        -1045000,
+        -130000,
+        -1030000
+      ],
+      "map": "regions/norwegen-ulvik/map.json",
+      "tiles": [
+        "1052.tar"
+      ]
+    },
+    {
+      "id": "norwegen-ullensvang",
+      "name": "Ullensvang",
+      "box": [
+        -160000,
+        -1030000,
+        -145000,
+        -1015000
+      ],
+      "map": "regions/norwegen-ullensvang/map.json",
+      "tiles": [
+        "1053.tar"
+      ]
+    },
+    {
+      "id": "norwegen-tokke",
+      "name": "Tokke",
+      "box": [
+        -115000,
+        -925000,
+        -100000,
+        -910000
+      ],
+      "map": "regions/norwegen-tokke/map.json",
+      "tiles": [
+        "1054.tar"
+      ]
+    },
+    {
+      "id": "norwegen-tinn",
+      "name": "Tinn",
+      "box": [
+        -85000,
+        -1000000,
+        -70000,
+        -985000
+      ],
+      "map": "regions/norwegen-tinn/map.json",
+      "tiles": [
+        "1055.tar"
+      ]
+    },
+    {
+      "id": "norwegen-tingvoll",
+      "name": "Tingvoll",
+      "box": [
+        -85000,
+        -1315000,
+        -70000,
+        -1300000
+      ],
+      "map": "regions/norwegen-tingvoll/map.json",
+      "tiles": [
+        "1056.tar"
+      ]
+    },
+    {
+      "id": "norwegen-sykkylven",
+      "name": "Sykkylven",
+      "box": [
+        -160000,
+        -1240000,
+        -145000,
+        -1225000
+      ],
+      "map": "regions/norwegen-sykkylven/map.json",
+      "tiles": [
+        "1057.tar"
+      ]
+    },
+    {
+      "id": "norwegen-sunnfjord",
+      "name": "Sunnfjord",
+      "box": [
+        -160000,
+        -1150000,
+        -145000,
+        -1135000
+      ],
+      "map": "regions/norwegen-sunnfjord/map.json",
+      "tiles": [
+        "1058.tar"
+      ]
+    },
+    {
+      "id": "norwegen-suldal",
+      "name": "Suldal",
+      "box": [
+        -145000,
+        -955000,
+        -130000,
+        -940000
+      ],
+      "map": "regions/norwegen-suldal/map.json",
+      "tiles": [
+        "1059.tar"
+      ]
+    },
+    {
+      "id": "norwegen-stryn",
+      "name": "Stryn",
+      "box": [
+        -130000,
+        -1195000,
+        -115000,
+        -1180000
+      ],
+      "map": "regions/norwegen-stryn/map.json",
+      "tiles": [
+        "1060.tar"
+      ]
+    },
+    {
+      "id": "norwegen-stranda",
+      "name": "Stranda",
+      "box": [
+        -145000,
+        -1210000,
+        -130000,
+        -1195000
+      ],
+      "map": "regions/norwegen-stranda/map.json",
+      "tiles": [
+        "1061.tar"
+      ]
+    },
+    {
+      "id": "norwegen-sogndal",
+      "name": "Sogndal",
+      "box": [
+        -130000,
+        -1120000,
+        -115000,
+        -1105000
+      ],
+      "map": "regions/norwegen-sogndal/map.json",
+      "tiles": [
+        "1062.tar"
+      ]
+    },
+    {
+      "id": "norwegen-smola",
+      "name": "Smøla",
+      "box": [
+        -85000,
+        -1360000,
+        -70000,
+        -1345000
+      ],
+      "map": "regions/norwegen-smola/map.json",
+      "tiles": [
+        "1063.tar"
+      ]
+    },
+    {
+      "id": "norwegen-skjak",
+      "name": "Skjåk",
+      "box": [
+        -115000,
+        -1180000,
+        -100000,
+        -1165000
+      ],
+      "map": "regions/norwegen-skjak/map.json",
+      "tiles": [
+        "1064.tar"
+      ]
+    },
+    {
+      "id": "norwegen-sirdal",
+      "name": "Sirdal",
+      "box": [
+        -145000,
+        -880000,
+        -130000,
+        -865000
+      ],
+      "map": "regions/norwegen-sirdal/map.json",
+      "tiles": [
+        "1065.tar"
+      ]
+    },
+    {
+      "id": "norwegen-sandnes",
+      "name": "Sandnes",
+      "box": [
+        -160000,
+        -880000,
+        -145000,
+        -865000
+      ],
+      "map": "regions/norwegen-sandnes/map.json",
+      "tiles": [
+        "1066.tar"
+      ]
+    },
+    {
+      "id": "norwegen-rauma",
+      "name": "Rauma",
+      "box": [
+        -85000,
+        -1270000,
+        -70000,
+        -1255000
+      ],
+      "map": "regions/norwegen-rauma/map.json",
+      "tiles": [
+        "1067.tar"
+      ]
+    },
+    {
+      "id": "norwegen-noreoguvdal",
+      "name": "Nore og Uvdal",
+      "box": [
+        -100000,
+        -1000000,
+        -85000,
+        -985000
+      ],
+      "map": "regions/norwegen-noreoguvdal/map.json",
+      "tiles": [
+        "1068.tar"
+      ]
+    },
+    {
+      "id": "norwegen-molde",
+      "name": "Molde",
+      "box": [
+        -85000,
+        -1285000,
+        -70000,
+        -1270000
+      ],
+      "map": "regions/norwegen-molde/map.json",
+      "tiles": [
+        "1069.tar"
+      ]
+    },
+    {
+      "id": "norwegen-lyngdal",
+      "name": "Lyngdal",
+      "box": [
+        -130000,
+        -805000,
+        -115000,
+        -790000
+      ],
+      "map": "regions/norwegen-lyngdal/map.json",
+      "tiles": [
+        "1070.tar"
+      ]
+    },
+    {
+      "id": "norwegen-luster",
+      "name": "Luster",
+      "box": [
+        -145000,
+        -1150000,
+        -130000,
+        -1135000
+      ],
+      "map": "regions/norwegen-luster/map.json",
+      "tiles": [
+        "1071.tar"
+      ]
+    },
+    {
+      "id": "norwegen-lom",
+      "name": "Lom",
+      "box": [
+        -85000,
+        -1165000,
+        -70000,
+        -1150000
+      ],
+      "map": "regions/norwegen-lom/map.json",
+      "tiles": [
+        "1072.tar"
+      ]
+    },
+    {
+      "id": "norwegen-lindesnes",
+      "name": "Lindesnes",
+      "box": [
+        -115000,
+        -805000,
+        -100000,
+        -790000
+      ],
+      "map": "regions/norwegen-lindesnes/map.json",
+      "tiles": [
+        "1073.tar"
+      ]
+    },
+    {
+      "id": "norwegen-lesja",
+      "name": "Lesja",
+      "box": [
+        -85000,
+        -1225000,
+        -70000,
+        -1210000
+      ],
+      "map": "regions/norwegen-lesja/map.json",
+      "tiles": [
+        "1074.tar"
+      ]
+    },
+    {
+      "id": "norwegen-laerdal",
+      "name": "Lærdal",
+      "box": [
+        -130000,
+        -1105000,
+        -115000,
+        -1090000
+      ],
+      "map": "regions/norwegen-laerdal/map.json",
+      "tiles": [
+        "1075.tar"
+      ]
+    },
+    {
+      "id": "norwegen-kvinesdal",
+      "name": "Kvinesdal",
+      "box": [
+        -160000,
+        -790000,
+        -145000,
+        -775000
+      ],
+      "map": "regions/norwegen-kvinesdal/map.json",
+      "tiles": [
+        "1076.tar"
+      ]
+    },
+    {
+      "id": "norwegen-kristiansand",
+      "name": "Kristiansand",
+      "box": [
+        -115000,
+        -775000,
+        -100000,
+        -760000
+      ],
+      "map": "regions/norwegen-kristiansand/map.json",
+      "tiles": [
+        "1077.tar"
+      ]
+    },
+    {
+      "id": "norwegen-iveland",
+      "name": "Iveland",
+      "box": [
+        -100000,
+        -805000,
+        -85000,
+        -790000
+      ],
+      "map": "regions/norwegen-iveland/map.json",
+      "tiles": [
+        "1078.tar"
+      ]
+    },
+    {
+      "id": "norwegen-hustadvika",
+      "name": "Hustadvika",
+      "box": [
+        -115000,
+        -1300000,
+        -100000,
+        -1285000
+      ],
+      "map": "regions/norwegen-hustadvika/map.json",
+      "tiles": [
+        "1079.tar"
+      ]
+    },
+    {
+      "id": "norwegen-hol",
+      "name": "Hol",
+      "box": [
+        -115000,
+        -1060000,
+        -100000,
+        -1045000
+      ],
+      "map": "regions/norwegen-hol/map.json",
+      "tiles": [
+        "1080.tar"
+      ]
+    },
+    {
+      "id": "norwegen-hjelmeland",
+      "name": "Hjelmeland",
+      "box": [
+        -160000,
+        -910000,
+        -145000,
+        -895000
+      ],
+      "map": "regions/norwegen-hjelmeland/map.json",
+      "tiles": [
+        "1081.tar"
+      ]
+    },
+    {
+      "id": "norwegen-haram",
+      "name": "Haram",
+      "box": [
+        -160000,
+        -1270000,
+        -145000,
+        -1255000
+      ],
+      "map": "regions/norwegen-haram/map.json",
+      "tiles": [
+        "1082.tar"
+      ]
+    },
+    {
+      "id": "norwegen-haegebostad",
+      "name": "Hægebostad",
+      "box": [
+        -145000,
+        -805000,
+        -130000,
+        -790000
+      ],
+      "map": "regions/norwegen-haegebostad/map.json",
+      "tiles": [
+        "1083.tar"
+      ]
+    },
+    {
+      "id": "norwegen-gloppen",
+      "name": "Gloppen",
+      "box": [
+        -160000,
+        -1180000,
+        -145000,
+        -1165000
+      ],
+      "map": "regions/norwegen-gloppen/map.json",
+      "tiles": [
+        "1084.tar"
+      ]
+    },
+    {
+      "id": "norwegen-gjemnes",
+      "name": "Gjemnes",
+      "box": [
+        -100000,
+        -1300000,
+        -85000,
+        -1285000
+      ],
+      "map": "regions/norwegen-gjemnes/map.json",
+      "tiles": [
+        "1085.tar"
+      ]
+    },
+    {
+      "id": "norwegen-fyresdal",
+      "name": "Fyresdal",
+      "box": [
+        -100000,
+        -880000,
+        -85000,
+        -865000
+      ],
+      "map": "regions/norwegen-fyresdal/map.json",
+      "tiles": [
+        "1086.tar"
+      ]
+    },
+    {
+      "id": "norwegen-froland",
+      "name": "Froland",
+      "box": [
+        -85000,
+        -835000,
+        -70000,
+        -820000
+      ],
+      "map": "regions/norwegen-froland/map.json",
+      "tiles": [
+        "1087.tar"
+      ]
+    },
+    {
+      "id": "norwegen-fjord",
+      "name": "Fjord",
+      "box": [
+        -130000,
+        -1225000,
+        -115000,
+        -1210000
+      ],
+      "map": "regions/norwegen-fjord/map.json",
+      "tiles": [
+        "1088.tar"
+      ]
+    },
+    {
+      "id": "norwegen-evjeoghornnes",
+      "name": "Evje og Hornnes",
+      "box": [
+        -115000,
+        -820000,
+        -100000,
+        -805000
+      ],
+      "map": "regions/norwegen-evjeoghornnes/map.json",
+      "tiles": [
+        "1089.tar"
+      ]
+    },
+    {
+      "id": "norwegen-eidfjord",
+      "name": "Eidfjord",
+      "box": [
+        -145000,
+        -1030000,
+        -130000,
+        -1015000
+      ],
+      "map": "regions/norwegen-eidfjord/map.json",
+      "tiles": [
+        "1090.tar"
+      ]
+    },
+    {
+      "id": "norwegen-bykle",
+      "name": "Bykle",
+      "box": [
+        -145000,
+        -910000,
+        -130000,
+        -895000
+      ],
+      "map": "regions/norwegen-bykle/map.json",
+      "tiles": [
+        "1091.tar"
+      ]
+    },
+    {
+      "id": "norwegen-bygland",
+      "name": "Bygland",
+      "box": [
+        -130000,
+        -865000,
+        -115000,
+        -850000
+      ],
+      "map": "regions/norwegen-bygland/map.json",
+      "tiles": [
+        "1092.tar"
+      ]
+    },
+    {
+      "id": "norwegen-birkenes",
+      "name": "Birkenes",
+      "box": [
+        -85000,
+        -790000,
+        -70000,
+        -775000
+      ],
+      "map": "regions/norwegen-birkenes/map.json",
+      "tiles": [
+        "1093.tar"
+      ]
+    },
+    {
+      "id": "norwegen-averoy",
+      "name": "Averøy",
+      "box": [
+        -115000,
+        -1315000,
+        -100000,
+        -1300000
+      ],
+      "map": "regions/norwegen-averoy/map.json",
+      "tiles": [
+        "1094.tar"
+      ]
+    },
+    {
+      "id": "norwegen-aurland",
+      "name": "Aurland",
+      "box": [
+        -145000,
+        -1075000,
+        -130000,
+        -1060000
+      ],
+      "map": "regions/norwegen-aurland/map.json",
+      "tiles": [
+        "1095.tar"
+      ]
+    },
+    {
+      "id": "norwegen-aure",
+      "name": "Aure",
+      "box": [
+        -85000,
+        -1330000,
+        -70000,
+        -1315000
+      ],
+      "map": "regions/norwegen-aure/map.json",
+      "tiles": [
+        "1096.tar"
+      ]
+    },
+    {
+      "id": "norwegen-aseral",
+      "name": "Åseral",
+      "box": [
+        -130000,
+        -820000,
+        -115000,
+        -805000
+      ],
+      "map": "regions/norwegen-aseral/map.json",
+      "tiles": [
+        "1097.tar"
+      ]
+    },
+    {
+      "id": "norwegen-ardal",
+      "name": "Årdal",
+      "box": [
+        -115000,
+        -1120000,
+        -100000,
+        -1105000
+      ],
+      "map": "regions/norwegen-ardal/map.json",
+      "tiles": [
+        "1098.tar"
+      ]
+    },
+    {
+      "id": "norwegen-amli",
+      "name": "Åmli",
+      "box": [
+        -85000,
+        -850000,
+        -70000,
+        -835000
+      ],
+      "map": "regions/norwegen-amli/map.json",
+      "tiles": [
+        "1099.tar"
+      ]
+    },
+    {
+      "id": "norwegen-al",
+      "name": "Ål",
+      "box": [
+        -85000,
+        -1075000,
+        -70000,
+        -1060000
+      ],
+      "map": "regions/norwegen-al/map.json",
+      "tiles": [
+        "1100.tar"
+      ]
+    },
+    {
+      "id": "norwegen-brevik",
+      "name": "Brevik",
+      "box": [
+        8000,
+        -881000,
+        23000,
+        -866000
+      ],
+      "map": "regions/norwegen-brevik/map.json",
+      "tiles": [
+        "1101.tar"
       ]
     }
   ]
