@@ -1,5 +1,5 @@
 {
-  "latest": "bayern-weilheim",
+  "latest": "nrw-bueren",
   "regions": [
     {
       "id": "suedwest",
@@ -11725,6 +11725,608 @@
       "map": "regions/bayern-weilheim/map.json",
       "tiles": [
         "918.tar"
+      ]
+    },
+    {
+      "id": "nrw-bueren",
+      "name": "Bueren",
+      "box": [
+        -66000,
+        -41000,
+        -51000,
+        -26000
+      ],
+      "map": "regions/nrw-bueren/map.json",
+      "tiles": [
+        "919.tar"
+      ]
+    },
+    {
+      "id": "nrw-lage",
+      "name": "Lage",
+      "box": [
+        -59000,
+        -77000,
+        -44000,
+        -62000
+      ],
+      "map": "regions/nrw-lage/map.json",
+      "tiles": [
+        "920.tar"
+      ]
+    },
+    {
+      "id": "sachsen-test-dresden",
+      "name": "Dresden-Test",
+      "box": [
+        300000,
+        9000,
+        307000,
+        16000
+      ],
+      "map": "regions/sachsen-test-dresden/map.json",
+      "tiles": [
+        "921.tar"
+      ]
+    },
+    {
+      "id": "brandenburg-test-potsdam",
+      "name": "Potsdam-Test",
+      "box": [
+        245000,
+        -139000,
+        252000,
+        -132000
+      ],
+      "map": "regions/brandenburg-test-potsdam/map.json",
+      "tiles": [
+        "922.tar"
+      ]
+    },
+    {
+      "id": "ch-wimmis",
+      "name": "Wimmis",
+      "box": [
+        -139000,
+        500000,
+        -124000,
+        515000
+      ],
+      "map": "regions/ch-wimmis/map.json",
+      "tiles": [
+        "923.tar"
+      ]
+    },
+    {
+      "id": "ch-plasselb",
+      "name": "Plasselb",
+      "box": [
+        -169000,
+        500000,
+        -154000,
+        515000
+      ],
+      "map": "regions/ch-plasselb/map.json",
+      "tiles": [
+        "924.tar"
+      ]
+    },
+    {
+      "id": "ch-oberwil-im-simmental",
+      "name": "Oberwil im Simmental",
+      "box": [
+        -154000,
+        500000,
+        -139000,
+        515000
+      ],
+      "map": "regions/ch-oberwil-im-simmental/map.json",
+      "tiles": [
+        "925.tar"
+      ]
+    },
+    {
+      "id": "ch-mont-tramelan",
+      "name": "Mont-Tramelan",
+      "box": [
+        -184000,
+        440000,
+        -169000,
+        455000
+      ],
+      "map": "regions/ch-mont-tramelan/map.json",
+      "tiles": [
+        "926.tar"
+      ]
+    },
+    {
+      "id": "ch-le-landeron",
+      "name": "Le Landeron",
+      "box": [
+        -184000,
+        455000,
+        -169000,
+        470000
+      ],
+      "map": "regions/ch-le-landeron/map.json",
+      "tiles": [
+        "927.tar"
+      ]
+    },
+    {
+      "id": "ch-deitingen",
+      "name": "Deitingen",
+      "box": [
+        -139000,
+        440000,
+        -127000,
+        455000
+      ],
+      "map": "regions/ch-deitingen/map.json",
+      "tiles": [
+        "928.tar"
+      ]
+    },
+    {
+      "id": "ch-bettlach",
+      "name": "Bettlach",
+      "box": [
+        -154000,
+        440000,
+        -139000,
+        455000
+      ],
+      "map": "regions/ch-bettlach/map.json",
+      "tiles": [
+        "929.tar"
+      ]
+    },
+    {
+      "id": "ch-wyssachen",
+      "name": "Wyssachen",
+      "box": [
+        -124000,
+        455000,
+        -109000,
+        470000
+      ],
+      "map": "regions/ch-wyssachen/map.json",
+      "tiles": [
+        "930.tar"
+      ]
+    },
+    {
+      "id": "ch-unterseen",
+      "name": "Unterseen",
+      "box": [
+        -124000,
+        500000,
+        -109000,
+        515000
+      ],
+      "map": "regions/ch-unterseen/map.json",
+      "tiles": [
+        "931.tar"
+      ]
+    },
+    {
+      "id": "ch-schangnau",
+      "name": "Schangnau",
+      "box": [
+        -124000,
+        485000,
+        -109000,
+        500000
+      ],
+      "map": "regions/ch-schangnau/map.json",
+      "tiles": [
+        "932.tar"
+      ]
+    },
+    {
+      "id": "ch-roggwil-be",
+      "name": "Roggwil (BE)",
+      "box": [
+        -112000,
+        440000,
+        -109000,
+        455000
+      ],
+      "map": "regions/ch-roggwil-be/map.json",
+      "tiles": [
+        "933.tar"
+      ]
+    },
+    {
+      "id": "ch-les-montets",
+      "name": "Les Montets",
+      "box": [
+        -199000,
+        485000,
+        -184000,
+        500000
+      ],
+      "map": "regions/ch-les-montets/map.json",
+      "tiles": [
+        "934.tar"
+      ]
+    },
+    {
+      "id": "ch-langnau-im-emmental",
+      "name": "Langnau im Emmental",
+      "box": [
+        -124000,
+        470000,
+        -109000,
+        485000
+      ],
+      "map": "regions/ch-langnau-im-emmental/map.json",
+      "tiles": [
+        "935.tar"
+      ]
+    },
+    {
+      "id": "ch-lac-de-neuchâtel-ne",
+      "name": "Lac de Neuchâtel (NE)",
+      "box": [
+        -199000,
+        470000,
+        -184000,
+        485000
+      ],
+      "map": "regions/ch-lac-de-neuchâtel-ne/map.json",
+      "tiles": [
+        "936.tar"
+      ]
+    },
+    {
+      "id": "ch-brenles",
+      "name": "Brenles",
+      "box": [
+        -199000,
+        500000,
+        -184000,
+        515000
+      ],
+      "map": "regions/ch-brenles/map.json",
+      "tiles": [
+        "937.tar"
+      ]
+    },
+    {
+      "id": "ch-neirivue",
+      "name": "Neirivue",
+      "box": [
+        -184000,
+        521000,
+        -169000,
+        530000
+      ],
+      "map": "regions/ch-neirivue/map.json",
+      "tiles": [
+        "938.tar"
+      ]
+    },
+    {
+      "id": "ch-la-chaux-de-fonds",
+      "name": "La Chaux-de-Fonds",
+      "box": [
+        -199000,
+        455000,
+        -184000,
+        470000
+      ],
+      "map": "regions/ch-la-chaux-de-fonds/map.json",
+      "tiles": [
+        "939.tar"
+      ]
+    },
+    {
+      "id": "ch-saanen",
+      "name": "Saanen",
+      "box": [
+        -169000,
+        515000,
+        -154000,
+        530000
+      ],
+      "map": "regions/ch-saanen/map.json",
+      "tiles": [
+        "940.tar"
+      ]
+    },
+    {
+      "id": "ch-val-terbi",
+      "name": "Val Terbi",
+      "box": [
+        -154000,
+        425000,
+        -139000,
+        440000
+      ],
+      "map": "regions/ch-val-terbi/map.json",
+      "tiles": [
+        "941.tar"
+      ]
+    },
+    {
+      "id": "ch-lauterbrunnen",
+      "name": "Lauterbrunnen",
+      "box": [
+        -124000,
+        515000,
+        -109000,
+        530000
+      ],
+      "map": "regions/ch-lauterbrunnen/map.json",
+      "tiles": [
+        "942.tar"
+      ]
+    },
+    {
+      "id": "ch-kandergrund",
+      "name": "Kandergrund",
+      "box": [
+        -139000,
+        515000,
+        -124000,
+        530000
+      ],
+      "map": "regions/ch-kandergrund/map.json",
+      "tiles": [
+        "943.tar"
+      ]
+    },
+    {
+      "id": "ch-haute-sorne",
+      "name": "Haute-Sorne",
+      "box": [
+        -169000,
+        425000,
+        -154000,
+        440000
+      ],
+      "map": "regions/ch-haute-sorne/map.json",
+      "tiles": [
+        "944.tar"
+      ]
+    },
+    {
+      "id": "ch-diemtigen",
+      "name": "Diemtigen",
+      "box": [
+        -154000,
+        515000,
+        -139000,
+        530000
+      ],
+      "map": "regions/ch-diemtigen/map.json",
+      "tiles": [
+        "945.tar"
+      ]
+    },
+    {
+      "id": "ch-beinwil-so",
+      "name": "Beinwil (SO)",
+      "box": [
+        -139000,
+        425000,
+        -124000,
+        440000
+      ],
+      "map": "regions/ch-beinwil-so/map.json",
+      "tiles": [
+        "946.tar"
+      ]
+    },
+    {
+      "id": "ch-fieschertal",
+      "name": "Fieschertal",
+      "box": [
+        -109000,
+        515000,
+        -94000,
+        530000
+      ],
+      "map": "regions/ch-fieschertal/map.json",
+      "tiles": [
+        "947.tar"
+      ]
+    },
+    {
+      "id": "ch-brienz-be",
+      "name": "Brienz (BE)",
+      "box": [
+        -109000,
+        500000,
+        -94000,
+        515000
+      ],
+      "map": "regions/ch-brienz-be/map.json",
+      "tiles": [
+        "948.tar"
+      ]
+    },
+    {
+      "id": "ch-schuepfheim",
+      "name": "Schüpfheim",
+      "box": [
+        -109000,
+        470000,
+        -94000,
+        485000
+      ],
+      "map": "regions/ch-schuepfheim/map.json",
+      "tiles": [
+        "949.tar"
+      ]
+    },
+    {
+      "id": "ch-fluehli",
+      "name": "Flühli",
+      "box": [
+        -109000,
+        485000,
+        -94000,
+        500000
+      ],
+      "map": "regions/ch-fluehli/map.json",
+      "tiles": [
+        "950.tar"
+      ]
+    },
+    {
+      "id": "ch-menznau",
+      "name": "Menznau",
+      "box": [
+        -109000,
+        455000,
+        -94000,
+        470000
+      ],
+      "map": "regions/ch-menznau/map.json",
+      "tiles": [
+        "951.tar"
+      ]
+    },
+    {
+      "id": "ch-dagmersellen",
+      "name": "Dagmersellen",
+      "box": [
+        -109000,
+        440000,
+        -94000,
+        455000
+      ],
+      "map": "regions/ch-dagmersellen/map.json",
+      "tiles": [
+        "952.tar"
+      ]
+    },
+    {
+      "id": "ch-pully",
+      "name": "Pully",
+      "box": [
+        -202000,
+        515000,
+        -199000,
+        530000
+      ],
+      "map": "regions/ch-pully/map.json",
+      "tiles": [
+        "953.tar"
+      ]
+    },
+    {
+      "id": "ch-oberentfelden",
+      "name": "Oberentfelden",
+      "box": [
+        -102000,
+        425000,
+        -94000,
+        440000
+      ],
+      "map": "regions/ch-oberentfelden/map.json",
+      "tiles": [
+        "954.tar"
+      ]
+    },
+    {
+      "id": "ch-cheseaux-noreaz",
+      "name": "Cheseaux-Noréaz",
+      "box": [
+        -214000,
+        485000,
+        -199000,
+        500000
+      ],
+      "map": "regions/ch-cheseaux-noreaz/map.json",
+      "tiles": [
+        "955.tar"
+      ]
+    },
+    {
+      "id": "ch-val-de-travers",
+      "name": "Val-de-Travers",
+      "box": [
+        -214000,
+        470000,
+        -199000,
+        485000
+      ],
+      "map": "regions/ch-val-de-travers/map.json",
+      "tiles": [
+        "956.tar"
+      ]
+    },
+    {
+      "id": "ch-ormont-dessous",
+      "name": "Ormont-Dessous",
+      "box": [
+        -184000,
+        530000,
+        -169000,
+        545000
+      ],
+      "map": "regions/ch-ormont-dessous/map.json",
+      "tiles": [
+        "957.tar"
+      ]
+    },
+    {
+      "id": "ch-noville",
+      "name": "Noville",
+      "box": [
+        -199000,
+        530000,
+        -184000,
+        545000
+      ],
+      "map": "regions/ch-noville/map.json",
+      "tiles": [
+        "958.tar"
+      ]
+    },
+    {
+      "id": "ch-lenk",
+      "name": "Lenk",
+      "box": [
+        -154000,
+        530000,
+        -139000,
+        545000
+      ],
+      "map": "regions/ch-lenk/map.json",
+      "tiles": [
+        "959.tar"
+      ]
+    },
+    {
+      "id": "ch-gsteig",
+      "name": "Gsteig",
+      "box": [
+        -169000,
+        530000,
+        -154000,
+        545000
+      ],
+      "map": "regions/ch-gsteig/map.json",
+      "tiles": [
+        "960.tar"
+      ]
+    },
+    {
+      "id": "ch-basse-allaine",
+      "name": "Basse-Allaine",
+      "box": [
+        -184000,
+        414000,
+        -169000,
+        425000
+      ],
+      "map": "regions/ch-basse-allaine/map.json",
+      "tiles": [
+        "961.tar"
       ]
     }
   ]
