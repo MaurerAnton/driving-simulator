@@ -100,7 +100,10 @@ export class OsmData {
     if (extra.remove.size) {
       const kept = this.ways.filter((w) => !extra.remove.has(w.id));
       this.ways.length = 0;
-      this.ways.push(...kept);
+      // (not `push(...kept)`: from about a hundred thousand ways on – a map of
+      //  a few thousand square kilometres has several times that – the spread
+      //  overflows the stack)
+      for (const w of kept) this.ways.push(w);
       for (const id of extra.remove) {
         this.wayById.delete(id);
         this.observedWays.add(id);
