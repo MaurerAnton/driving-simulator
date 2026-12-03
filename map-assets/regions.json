@@ -1,5 +1,5 @@
 {
-  "latest": "norwegen-vanylven",
+  "latest": "he",
   "regions": [
     {
       "id": "suedwest",
@@ -14287,6 +14287,23 @@
       "map": "regions/norwegen-brevik/map.json",
       "tiles": [
         "1101.tar"
+      ]
+    },
+    {
+      "id": "he",
+      "name": "Nordhessen – Kassel und Umgebung",
+      "box": [
+        -43000,
+        -14000,
+        11000,
+        27000
+      ],
+      "map": "regions/he/map.json",
+      "tiles": [
+        "1102.tar",
+        "1103.tar",
+        "1104.tar",
+        "1105.tar"
       ]
     }
   ]
