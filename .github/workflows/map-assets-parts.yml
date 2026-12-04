@@ -292,10 +292,19 @@ jobs:
             # – die Region, die das Spiel lädt, wenn man sie in den Einstellungen wählt (world/regionfiles.ts).
             # Die Karte ist noch da: die Dateien kommen, bevor work weg ist.
             if [ -f tools/build-regions.ts ]; then
-              rid=$(echo "$tag" | sed -E 's/^karte-//; s/--[0-9]+[0-9]{4}-[0-9]{2}-[0-9]{2}$//; s/-[0-9]{4}-[0-9]{2}-[0-9]{2}(-r[0-9]+)?$//')
+              # Die Region: ihre id kommt aus dem Namen des Releases ("Karte Rheinland-Pfalz Mitte"
+              # → "rlp-mitte"), nicht aus dem Tag – zwei Rechtecke desselben Landes hätten sonst
+              # dieselbe id, und das zweite überschreibt das erste in regions.json (issue der 2.3).
+              # Ein Lauf ohne Release (run:<id>:<tag>) hat keinen Namen: dann der Tag, wie früher.
+              if [[ "$tag" == run:* ]] || ! relname=$(gh release view "$tag" --json name --jq '.name' 2>/dev/null) || [ -z "$relname" ]; then
+                rid=$(echo "$tag" | sed -E 's/^karte-//; s/--[0-9]+[0-9]{4}-[0-9]{2}-[0-9]{2}$//; s/-[0-9]{4}-[0-9]{2}-[0-9]{2}(-r[0-9]+)?$//')
+                echo "Region: $rid (aus dem Tag $tag)"
+              else
+                rid=$(echo "${relname#Karte }" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')
+                echo "Region: $rid (aus dem Namen \"$relname\")"
+              fi
               # (the Lower Saxony campaign named its releases karte-niedersachsen-<ort>--<n><datum>: the second
               #  rule takes that off, so the region is niedersachsen-<ort>)
-              echo "Region: $rid (aus $tag)"
               # die Teile dieses Laufs (aus dem Fragment) tragen die Kacheln der Region:
               # build-regions bekommt sie, damit regions.json sagt, welcher Teil sie hält
               tileargs=()
