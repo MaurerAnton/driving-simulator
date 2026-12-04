@@ -335,7 +335,7 @@ def take_dgm(east, north):
         'SERVICE': 'WCS',
         'VERSION': '2.0.1',
         'REQUEST': 'GetCoverage',
-        'COVERAGEID': 'Coverage1',
+        'COVERAGEID': 'ST_DGM1',
         'FORMAT': 'image/tiff',
         'SUBSET': [f'x({east * 1000},{(east + 1) * 1000})', f'y({north * 1000},{(north + 1) * 1000})'],
     }, doseq=True)
