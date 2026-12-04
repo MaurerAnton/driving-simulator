@@ -1,5 +1,5 @@
 {
-  "latest": "mecklenburg-vorpommern",
+  "latest": "sh",
   "regions": [
     {
       "id": "suedwest",
@@ -14309,35 +14309,50 @@
     },
     {
       "id": "rlp",
-      "name": "Rheinland-Pfalz West",
+      "name": "Trier und Eifel",
       "box": [
-        -144000,
-        57000,
-        -89000,
-        114000
+        -206000,
+        101000,
+        -172000,
+        191000
       ],
       "map": "regions/rlp/map.json",
       "tiles": [
-        "1120.tar",
-        "1121.tar",
-        "1122.tar",
-        "1123.tar"
+        "1144.tar",
+        "1145.tar",
+        "1146.tar",
+        "1147.tar"
       ]
     },
     {
       "id": "brandenburg",
-      "name": "Brandenburg Ost",
+      "name": "Lausitz und Cottbus",
       "box": [
-        299000,
-        -167000,
-        348000,
-        -101000
+        319000,
+        -101000,
+        351000,
+        -23000
       ],
       "map": "regions/brandenburg/map.json",
       "tiles": [
-        "1133.tar",
-        "1134.tar",
-        "1135.tar"
+        "1151.tar",
+        "1152.tar"
+      ]
+    },
+    {
+      "id": "sh",
+      "name": "Schleswig-Holstein Nord",
+      "box": [
+        -22000,
+        -389000,
+        6000,
+        -291000
+      ],
+      "map": "regions/sh/map.json",
+      "tiles": [
+        "1136.tar",
+        "1137.tar",
+        "1138.tar"
       ]
     }
   ]
