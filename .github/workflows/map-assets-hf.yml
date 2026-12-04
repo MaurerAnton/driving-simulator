@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+name: HF-Spiegel (map-assets)
+# Legt das Kartenmaterial zusaetzlich auf huggingface.co/datasets/drivesim/map-assets.
+# GitHub bleibt die Quelle; dieser Ablauf kopiert nur. Nichts wird geloescht.
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: Was spiegeln – parts, index oder regions
+        required: true
+        default: parts
+      start:
+        description: Erste Nummer / erster Eintrag
+        required: false
+        default: "1"
+      end:
+        description: Letzte Nummer (0 = alles)
+        required: false
+        default: "0"
+      workers:
+        description: Gleichzeitige Uploads
+        required: false
+        default: "8"
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      HF_HUB_DISABLE_PROGRESS_BARS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python3 -m pip install --quiet huggingface_hub
+      - name: Spiegeln
+        run: |
+          python3 tools/hf-mirror.py "${{ inputs.kind }}" \
+            "${{ inputs.start }}" "${{ inputs.end }}" "${{ inputs.workers }}"
