@@ -14309,23 +14309,6 @@
       ]
     },
     {
-      "id": "thueringen",
-      "name": "Thueringen Nord",
-      "box": [
-        60000,
-        37000,
-        165000,
-        89000
-      ],
-      "map": "regions/thueringen/map.json",
-      "tiles": [
-        "1111.tar",
-        "1112.tar",
-        "1113.tar",
-        "1114.tar"
-      ]
-    },
-    {
       "id": "rlp",
       "name": "Rheinland-Pfalz West",
       "box": [
