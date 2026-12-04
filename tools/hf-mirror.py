@@ -85,7 +85,7 @@ def upload_batch(api, rels, workers, kind, done_n, todo_n, mib):
     """Laedt rels als einen Ordner hoch; wartet bei 429, statt aufzugeben."""
     with tempfile.TemporaryDirectory() as tmp:
         mib += fetch_into(rels, tmp, workers) / 1048576
-        for attempt in range(12):
+        for attempt in range(30):
             try:
                 api.upload_folder(
                     folder_path=tmp, path_in_repo="",
@@ -94,15 +94,17 @@ def upload_batch(api, rels, workers, kind, done_n, todo_n, mib):
                 break
             except Exception as exc:  # noqa: BLE001
                 txt = str(exc)
-                wait = 300 if "429" in txt or "Too Many Requests" in txt else 15
-                if "429" in txt or "Too Many Requests" in txt:
-                    print(f"Commit-Limit erreicht ({attempt + 1}) – "
-                          f"warte {wait} s", flush=True)
-                if attempt == 11:
+                limited = "429" in txt or "Too Many Requests" in txt
+                # 128 Commits je Stunde: nach ~30 s wird einer wieder frei.
+                wait = min(60 + attempt * 30, 300) if limited else 15
+                if limited:
+                    print(f"Commit-Limit ({attempt + 1}) – warte {wait} s",
+                          flush=True)
+                if attempt == 29:
                     print(f"FEHLER, Satz wird uebersprungen: {txt[:200]}",
                           flush=True)
                     return mib, 0
-                time.sleep(wait * (attempt + 1))
+                time.sleep(wait)
     done_n += len(rels)
     print(f"{done_n}/{todo_n} Dateien, {mib:.0f} MB, Commit "
           f"mit {len(rels)} Dateien", flush=True)
