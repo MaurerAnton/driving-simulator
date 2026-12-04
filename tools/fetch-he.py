@@ -75,6 +75,9 @@ GD = geodata()
 
 def say(text):
     print(f'[he] {text}', flush=True)
+    # (GitHub shows an annotation at once, while a step's stdout is only read when it ends)
+    if os.environ.get('GITHUB_ACTIONS'):
+        print('::notice::[he] ' + text.replace('\n', ' '), flush=True)
 
 
 # The download centre refuses connections when it has just answered many requests

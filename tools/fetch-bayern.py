@@ -101,6 +101,11 @@ _print = threading.Lock()
 def say(text):
     with _print:
         print(text, flush=True)
+        # (GitHub shows an annotation at once, while a step's stdout is only read when it
+        #  ends — so a long fetch says what it is doing even from a live run: issue of 2.3)
+        if os.environ.get('GITHUB_ACTIONS'):
+            # (one line only: an annotation is a single line; the message may not contain it)
+            print('::notice::' + text.replace('\n', ' '), flush=True)
 
 
 def span(text):
