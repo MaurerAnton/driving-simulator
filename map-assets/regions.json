@@ -1,5 +1,5 @@
 {
-  "latest": "mecklenburg-vorpommern",
+  "latest": "thueringen",
   "regions": [
     {
       "id": "suedwest",
@@ -14308,6 +14308,23 @@
         "1103.tar",
         "1104.tar",
         "1105.tar"
+      ]
+    },
+    {
+      "id": "thueringen",
+      "name": "Thueringen Nord",
+      "box": [
+        60000,
+        37000,
+        165000,
+        89000
+      ],
+      "map": "regions/thueringen/map.json",
+      "tiles": [
+        "1111.tar",
+        "1112.tar",
+        "1113.tar",
+        "1114.tar"
       ]
     }
   ]
