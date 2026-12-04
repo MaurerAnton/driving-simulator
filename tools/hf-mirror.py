@@ -143,6 +143,10 @@ def main():
         raise SystemExit(f"unbekannte Art: {kind}")
 
     todo = [r for r in rels if r not in done]
+    if kind == "index":
+        # (index.json and regions.json must always be current: they are two small files, and the
+        #  mirror is also the only thing that writes them – a stale index would hide new parts)
+        todo = rels
     prt(f"{len(todo)} offen, {len(rels) - len(todo)} schon da, {batch} je Commit")
 
     t0 = time.time()
