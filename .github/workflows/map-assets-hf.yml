@@ -18,9 +18,13 @@ on:
         required: false
         default: "0"
       workers:
-        description: Gleichzeitige Uploads
+        description: Gleichzeitige Downloads je Satz
         required: false
         default: "8"
+      batch:
+        description: Dateien je Commit (empfohlen <100)
+        required: false
+        default: "20"
 jobs:
   mirror:
     runs-on: ubuntu-latest
@@ -40,4 +44,4 @@ jobs:
       - name: Spiegeln
         run: |
           python3 tools/hf-mirror.py "${{ inputs.kind }}" \
-            "${{ inputs.start }}" "${{ inputs.end }}" "${{ inputs.workers }}"
+            "${{ inputs.start }}" "${{ inputs.end }}" "${{ inputs.batch }}" "${{ inputs.workers }}"
