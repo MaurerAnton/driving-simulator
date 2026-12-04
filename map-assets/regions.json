@@ -1,5 +1,5 @@
 {
-  "latest": "thueringen",
+  "latest": "mecklenburg-vorpommern",
   "regions": [
     {
       "id": "suedwest",
@@ -202,34 +202,32 @@
     },
     {
       "id": "mecklenburg-vorpommern",
-      "name": "Mecklenburgische Seenplatte und Vorpommern",
+      "name": "Mecklenburg West",
       "box": [
-        191000,
-        -338000,
-        247000,
-        -226000
+        145000,
+        -320000,
+        189000,
+        -205000
       ],
       "map": "regions/mecklenburg-vorpommern/map.json",
       "tiles": [
-        "1106.tar",
-        "1107.tar",
-        "1108.tar",
-        "1109.tar",
-        "1110.tar"
+        "1115.tar",
+        "1116.tar",
+        "1117.tar"
       ]
     },
     {
       "id": "niedersachsen",
-      "name": "Hann. Münden und Umgebung",
+      "name": "Niedersachsen Nordwest",
       "box": [
-        16000,
-        -27000,
-        25000,
-        -18000
+        -92000,
+        -190000,
+        -18000,
+        -137000
       ],
       "map": "regions/niedersachsen/map.json",
       "tiles": [
-        "78.tar"
+        "1119.tar"
       ]
     },
     {
@@ -14325,6 +14323,23 @@
         "1112.tar",
         "1113.tar",
         "1114.tar"
+      ]
+    },
+    {
+      "id": "rlp",
+      "name": "Rheinland-Pfalz West",
+      "box": [
+        -144000,
+        57000,
+        -89000,
+        114000
+      ],
+      "map": "regions/rlp/map.json",
+      "tiles": [
+        "1120.tar",
+        "1121.tar",
+        "1122.tar",
+        "1123.tar"
       ]
     }
   ]
