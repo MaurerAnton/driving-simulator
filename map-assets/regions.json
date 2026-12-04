@@ -1,5 +1,5 @@
 {
-  "latest": "sh",
+  "latest": "sachsen-anhalt",
   "regions": [
     {
       "id": "suedwest",
@@ -14353,6 +14353,21 @@
         "1136.tar",
         "1137.tar",
         "1138.tar"
+      ]
+    },
+    {
+      "id": "sachsen-anhalt",
+      "name": "Halle und Leipzig",
+      "box": [
+        188000,
+        -143000,
+        217000,
+        -24000
+      ],
+      "map": "regions/sachsen-anhalt/map.json",
+      "tiles": [
+        "1153.tar",
+        "1154.tar"
       ]
     }
   ]
