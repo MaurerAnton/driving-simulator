@@ -202,18 +202,17 @@
     },
     {
       "id": "mecklenburg-vorpommern",
-      "name": "Mecklenburg West",
+      "name": "Mecklenburg Südwest",
       "box": [
-        145000,
-        -320000,
-        189000,
-        -205000
+        90000,
+        -272000,
+        135000,
+        -201000
       ],
       "map": "regions/mecklenburg-vorpommern/map.json",
       "tiles": [
-        "1115.tar",
-        "1116.tar",
-        "1117.tar"
+        "1124.tar",
+        "1125.tar"
       ]
     },
     {
@@ -14323,6 +14322,22 @@
         "1121.tar",
         "1122.tar",
         "1123.tar"
+      ]
+    },
+    {
+      "id": "brandenburg",
+      "name": "Brandenburg Ost",
+      "box": [
+        299000,
+        -167000,
+        348000,
+        -101000
+      ],
+      "map": "regions/brandenburg/map.json",
+      "tiles": [
+        "1133.tar",
+        "1134.tar",
+        "1135.tar"
       ]
     }
   ]
