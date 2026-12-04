@@ -27,6 +27,7 @@ import shutil
 import sys
 import tempfile
 import time
+import urllib.parse
 import urllib.request
 
 
@@ -81,7 +82,7 @@ def fetch_into(rels, tmp, workers):
         local = os.path.join(tmp, rel)
         os.makedirs(os.path.dirname(local), exist_ok=True)
         with open(local, "wb") as fh:
-            fh.write(get(f"{SRC}/{rel}"))
+            fh.write(get(f"{SRC}/{urllib.parse.quote(rel)}"))
         return os.path.getsize(local)
 
     total = 0
