@@ -33,6 +33,10 @@ jobs:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       HF_HUB_DISABLE_PROGRESS_BARS: "1"
+      # Regionsdateien tragen Umlaute; der Runner schreibt sonst ASCII und
+      # bricht mit UnicodeEncodeError ab.
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
         with:

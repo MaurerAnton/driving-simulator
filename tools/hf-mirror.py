@@ -29,6 +29,16 @@ import tempfile
 import time
 import urllib.request
 
+
+def prt(*a):
+    """Umlaute sicher ausgeben, auch wenn die Konsole ASCII kann."""
+    txt = " ".join(str(x) for x in a) + "\n"
+    try:
+        sys.stdout.buffer.write(txt.encode("utf-8", "replace"))
+        sys.stdout.buffer.flush()
+    except Exception:  # noqa: BLE001
+        sys.stdout.write(txt.encode("ascii", "replace").decode())
+
 from huggingface_hub import HfApi
 
 REPO_ID = os.environ.get("HF_REPO", "drivesim/map-assets")
@@ -98,16 +108,13 @@ def upload_batch(api, rels, workers, kind, done_n, todo_n, mib):
                 # 128 Commits je Stunde: nach ~30 s wird einer wieder frei.
                 wait = min(60 + attempt * 30, 300) if limited else 15
                 if limited:
-                    print(f"Commit-Limit ({attempt + 1}) – warte {wait} s",
-                          flush=True)
+                    prt(f"Commit-Limit ({attempt + 1}) – warte {wait} s")
                 if attempt == 29:
-                    print(f"FEHLER, Satz wird uebersprungen: {txt[:200]}",
-                          flush=True)
+                    prt(f"FEHLER, Satz wird uebersprungen: {txt[:200]}")
                     return mib, 0
                 time.sleep(wait)
     done_n += len(rels)
-    print(f"{done_n}/{todo_n} Dateien, {mib:.0f} MB, Commit "
-          f"mit {len(rels)} Dateien", flush=True)
+    prt(f"{done_n}/{todo_n} Dateien, {mib:.0f} MB, Commit mit {len(rels)} Dateien")
     return mib, len(rels)
 
 
@@ -121,7 +128,7 @@ def main():
 
     api = HfApi(token=os.environ["HF_TOKEN"])
     done = already(api)
-    print(f"{len(done)} Dateien liegen schon im Dataset", flush=True)
+    prt(f"{len(done)} Dateien liegen schon im Dataset")
 
     if kind == "index":
         rels = ["index.json", "regions.json"]
@@ -129,14 +136,13 @@ def main():
         rels = [f"{n}.tar" for n in range(start, (end or start) + 1)]
     elif kind == "regions":
         allp = region_paths()
-        print(f"{len(allp)} Regionsdateien in GitHub", flush=True)
+        prt(f"{len(allp)} Regionsdateien in GitHub")
         rels = allp[start:end or len(allp)]
     else:
         raise SystemExit(f"unbekannte Art: {kind}")
 
     todo = [r for r in rels if r not in done]
-    print(f"{len(todo)} offen, {len(rels) - len(todo)} schon da, "
-          f"{batch} je Commit", flush=True)
+    prt(f"{len(todo)} offen, {len(rels) - len(todo)} schon da, {batch} je Commit")
 
     t0 = time.time()
     mib = 0.0
@@ -146,8 +152,7 @@ def main():
                               ok, len(todo), mib)
         ok += n
 
-    print(f"fertig: {ok} Dateien, {mib:.0f} MB, {(time.time() - t0) / 60:.1f} min",
-          flush=True)
+    prt(f"fertig: {ok} Dateien, {mib:.0f} MB, {(time.time() - t0) / 60:.1f} min")
 
 
 if __name__ == "__main__":
