@@ -1101,6 +1101,8 @@ const dict: Dict = {
   "devMapFetch.pack": "a stored map pack",
   "devMapFetch.note": "The repository is read from raw.githubusercontent.com, which allows a page on another origin to fetch it; a stored pack is one you downloaded yourself.",
   "devMapRepo": "Repository (owner/repo)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "Keep in memory",
   "devMapProgress": "Show a progress bar while a part downloads",
   "devMap.label": "This map tile has multiple versions",

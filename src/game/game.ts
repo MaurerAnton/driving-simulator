@@ -1306,7 +1306,7 @@ export class Game {
    */
   private async firstRegionByIp(): Promise<void> {
     if (this.settings.region) return; // (a region is chosen: it stays)
-    const index = await loadRegionIndex(true, 'map-assets/');
+    const index = await loadRegionIndex(true, 'map-assets/', fetch, this.settings.devMapBases);
     if (!index || index.regions.length === 0) return;
     const place = await ipPlace();
     const region = ipRegion(index, place);
@@ -1319,19 +1319,19 @@ export class Game {
     const id = this.settings.region;
     this.regionParts = null; // (no region until one is found)
     if (!id) return null;
-    const index = await loadRegionIndex(true, 'map-assets/');
+    const index = await loadRegionIndex(true, 'map-assets/', fetch, this.settings.devMapBases);
     const region: Region | null = index ? index.regions.find((r) => r.id === id) ?? null : null;
     if (!region) {
       console.warn(`[region] ${id} is not in regions.json: the site's map is loaded`);
       return null;
     }
     const source: RegionSource = regionSourceFor(
-      { repo: this.settings.devMapRepo, ref: 'main', dir: 'map-assets' },
+      { repo: this.settings.devMapRepo, ref: 'main', dir: 'map-assets', bases: this.settings.devMapBases },
       'map-assets/',
     );
     // the region's tiles are in map-assets as parts: a cache of them, so the
     // renderer can fetch them whatever devMap says (the region's own tiles)
-    const opts = { fetch: 'repo' as const, repo: this.settings.devMapRepo, budgetMb: this.settings.devMapRam };
+    const opts = { fetch: 'repo' as const, repo: this.settings.devMapRepo, bases: this.settings.devMapBases, budgetMb: this.settings.devMapRam };
     this.regionParts = new PartCache(opts, sourceFor('repo', opts, this.app.baseUrl));
     return { id: region.id, source };
   }
@@ -1395,7 +1395,7 @@ export class Game {
       useTileSource(null); // (the tiles come from the site again, as always)
       return;
     }
-    const opts = { fetch: s.devMapFetch, repo: s.devMapRepo, budgetMb: s.devMapRam, onProgress: (share: number) => this.hud.setAssetProgress(share) };
+    const opts = { fetch: s.devMapFetch, repo: s.devMapRepo, bases: s.devMapBases, budgetMb: s.devMapRam, onProgress: (share: number) => this.hud.setAssetProgress(share) };
     const cache = new PartCache(opts, sourceFor(s.devMapFetch, opts, this.app.baseUrl));
     this.parts = cache;
     // (a file of the map a part holds comes from it – a tile, the net, a network chunk –

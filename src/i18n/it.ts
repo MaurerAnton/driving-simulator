@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "un pacchetto mappa salvato",
   "devMapFetch.note": "Il repository si legge da raw.githubusercontent.com, che consente a una pagina di un altro origin di scaricarlo; un pacchetto salvato è uno che hai scaricato tu stesso.",
   "devMapRepo": "Repository (proprietario/repo)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "Tenere in memoria",
   "devMapProgress": "Mostrare una barra di avanzamento mentre una parte viene scaricata",
   "devMap.label": "Questa tessera della mappa ha più versioni",

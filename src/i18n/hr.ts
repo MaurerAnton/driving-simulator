@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "spremljeni paket karte",
   "devMapFetch.note": "Repozitorij se čita s raw.githubusercontent.com, što dopušta stranici s drugog podrijetla da ga preuzme; spremljeni paket je onaj koji ste sami preuzeli.",
   "devMapRepo": "Repozitorij (vlasnik/repo)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "Držati u memoriji",
   "devMapProgress": "Pokaži traku napretka pri preuzimanju dijela",
   "devMap.label": "Ova pločica karte ima nekoliko inačica",

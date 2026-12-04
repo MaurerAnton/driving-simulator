@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "paket peta tersimpan",
   "devMapFetch.note": "Repositori dibaca dari raw.githubusercontent.com, yang mengizinkan halaman dari asal lain mengambilnya; paket tersimpan adalah yang Anda unduh sendiri.",
   "devMapRepo": "Repositori (pemilik/repo)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "Simpan di memori",
   "devMapProgress": "Tampilkan bilah progres saat bagian diunduh",
   "devMap.label": "Ubin peta ini punya beberapa versi",

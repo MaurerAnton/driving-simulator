@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "saklı bir harita paketi",
   "devMapFetch.note": "Depo, sayfanın başka bir kaynaktan almasına izin veren raw.githubusercontent.com'dan okunur; saklı bir paket, kendin indirdiğindir.",
   "devMapRepo": "Depo (sahip/depo)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "Bellekte tut",
   "devMapProgress": "Bir parça indirilirken ilerleme çubuğu göster",
   "devMap.label": "Bu harita karosunun birden fazla sürümü var",

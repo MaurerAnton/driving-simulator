@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "حزمة خريطة مخزَّنة",
   "devMapFetch.note": "يُقرأ المستودع من raw.githubusercontent.com الذي يسمح لصفحة من مصدر آخر بجلبه؛ الحزمة المخزَّنة هي التي نزّلتها بنفسك.",
   "devMapRepo": "المستودع (مالك/مستودع)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "الاحتفاظ في الذاكرة",
   "devMapProgress": "إظهار شريط تحميل أثناء تنزيل جزء",
   "devMap.label": "هذه البلاطة لديها عدة إصدارات",

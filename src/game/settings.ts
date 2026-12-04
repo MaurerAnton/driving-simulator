@@ -146,6 +146,8 @@ export interface Settings {
   devMapFetch: 'site' | 'repo' | 'pack';
   /** the repository that holds map-assets (owner/repo), for devMapFetch 'repo' */
   devMapRepo: string;
+  /** the addresses map-assets is read from, whole URLs ending in a slash, the first that answers wins (world/partcache.ts) */
+  devMapBases: string[];
   /** how much of the parts to keep in memory, in megabytes */
   devMapRam: number;
   /** show the loading bar while a part of map-assets is downloaded (netstats + hud setLoadingProgress) */
@@ -283,6 +285,13 @@ export const DEFAULT_SETTINGS: Settings = {
   devMap: false,
   devMapFetch: 'repo',
   devMapRepo: 'MaurerAnton/driving-simulator',
+  // the map assets are mirrored on Hugging Face (dataset drivesim/map-assets), which
+  // answers with the CORS header a page on another origin needs; the repository is the
+  // fallback when the mirror is being written to
+  devMapBases: [
+    'https://huggingface.co/datasets/drivesim/map-assets/resolve/main/',
+    'https://raw.githubusercontent.com/MaurerAnton/driving-simulator/main/map-assets/',
+  ],
   devMapRam: 256,
   devMapProgress: true,
   tramSet: 'single',
@@ -338,7 +347,7 @@ const KEY = 'fahrsim-baunatal.settings.v2';
 const OLD_KEY = 'fahrsim-baunatal.settings.v1';
 
 function fresh(): Settings {
-  return { ...DEFAULT_SETTINGS, graphics: { ...DEFAULT_SETTINGS.graphics }, powers: {}, tourPrefs: { ...DEFAULT_TOUR_PREFS }, wheel: { ...DEFAULT_SETTINGS.wheel }, reality: { ...DEFAULT_SETTINGS.reality }, lastStart: { ...DEFAULT_SETTINGS.lastStart }, insideMirror: { ...DEFAULT_SETTINGS.insideMirror } };
+  return { ...DEFAULT_SETTINGS, devMapBases: [...DEFAULT_SETTINGS.devMapBases], graphics: { ...DEFAULT_SETTINGS.graphics }, powers: {}, tourPrefs: { ...DEFAULT_TOUR_PREFS }, wheel: { ...DEFAULT_SETTINGS.wheel }, reality: { ...DEFAULT_SETTINGS.reality }, lastStart: { ...DEFAULT_SETTINGS.lastStart }, insideMirror: { ...DEFAULT_SETTINGS.insideMirror } };
 }
 
 /** Defaults, overlaid with what was stored – whatever is missing or implausible keeps its default. */
@@ -364,6 +373,10 @@ function merge(parsed: Partial<Settings>): Settings {
   if (typeof s.devMap !== 'boolean') s.devMap = d.devMap;
   if (s.devMapFetch !== 'site' && s.devMapFetch !== 'repo' && s.devMapFetch !== 'pack') s.devMapFetch = d.devMapFetch;
   if (typeof s.devMapRepo !== 'string') s.devMapRepo = d.devMapRepo;
+  s.devMapBases = Array.isArray(parsed.devMapBases)
+    ? s.devMapBases.filter((b) => typeof b === 'string' && /^https?:\/\/\S+\/$/.test(b))
+    : [...d.devMapBases];
+  if (s.devMapBases.length === 0) s.devMapBases = [...d.devMapBases];
   if (!(s.devMapRam >= 16 && s.devMapRam <= 4096)) s.devMapRam = d.devMapRam;
   if (typeof s.devMapProgress !== 'boolean') s.devMapProgress = d.devMapProgress;
   if (s.tramSet !== 'single' && s.tramSet !== 'double' && s.tramSet !== 'trailer') s.tramSet = d.tramSet;

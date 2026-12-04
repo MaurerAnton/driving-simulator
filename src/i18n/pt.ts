@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "um pacote de mapa guardado",
   "devMapFetch.note": "O repositório é lido de raw.githubusercontent.com, que permite a uma página de outra origem descarregá-lo; um pacote guardado é um que você mesmo descarregou.",
   "devMapRepo": "Repositório (dono/repo)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "Manter em memória",
   "devMapProgress": "Mostrar uma barra de progresso enquanto uma peça é descarregada",
   "devMap.label": "Este ladrilho do mapa tem várias versões",

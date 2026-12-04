@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "một gói bản đồ đã lưu",
   "devMapFetch.note": "Kho lưu trữ được đọc từ raw.githubusercontent.com, cho phép trang từ nguồn khác tải nó; gói đã lưu là cái bạn tự tải xuống.",
   "devMapRepo": "Kho lưu trữ (chủ sở hữu/kho)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "Giữ trong bộ nhớ",
   "devMapProgress": "Hiển thị thanh tiến trình trong khi tải một phần",
   "devMap.label": "Ô bản đồ này có nhiều phiên bản",

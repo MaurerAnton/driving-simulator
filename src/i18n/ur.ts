@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "محفوظ نقشہ پیک",
   "devMapFetch.note": "ریپو raw.githubusercontent.com سے پڑھا جاتا ہے جو کسی اور ماخذ کے صفحے کو اسے حاصل کرنے کی اجازت دیتا ہے؛ محفوظ پیک وہ ہے جو آپ نے خود ڈاؤن لوڈ کیا۔",
   "devMapRepo": "ریپو (مالک/ریپو)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "یاد میں رکھیں",
   "devMapProgress": "کوئی حصہ ڈاؤن لوڈ ہوتے وقت پروگر بار دکھائیں",
   "devMap.label": "اس نقشہ ٹائل کے کئی نسخے ہیں",

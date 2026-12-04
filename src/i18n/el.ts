@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "αποθηκευμένο πακέτο χάρτη",
   "devMapFetch.note": "Το αποθετήριο διαβάζεται από το raw.githubusercontent.com, που επιτρέπει σε μια σελίδα από άλλη προέλευση να το κατεβάσει· το αποθηκευμένο πακέτο είναι αυτό που κατεβάσατε μόνοι σας.",
   "devMapRepo": "Αποθετήριο (κάτοχος/repo)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "Κράτηση στη μνήμη",
   "devMapProgress": "Εμφάνιση μπάρας προόδου κατά τη λήψη ενός κομματιού",
   "devMap.label": "Αυτό το πλακίδιο του χάρτη έχει πολλές εκδόσεις",

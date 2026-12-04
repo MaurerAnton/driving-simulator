@@ -23,9 +23,10 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''):
   return e;
 }
 
-/** Where the index of regions is had: the repository over raw.githubusercontent (CORS ok), or the site. */
-export async function loadRegionIndex(fetchRepo = true, siteBase = 'map-assets/', fetchFn: typeof fetch = fetch): Promise<RegionIndex | null> {
+/** Where the index of regions is had: the addresses of map-assets (each with a CORS header), or the site. */
+export async function loadRegionIndex(fetchRepo = true, siteBase = 'map-assets/', fetchFn: typeof fetch = fetch, bases: string[] = []): Promise<RegionIndex | null> {
   const urls: string[] = [];
+  for (const base of bases) urls.push(`${base.endsWith('/') ? base : `${base}/`}regions.json`);
   if (fetchRepo) {
     urls.push('https://raw.githubusercontent.com/MaurerAnton/driving-simulator/main/map-assets/regions.json');
   }

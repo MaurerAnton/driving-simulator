@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "保存済みのマップパック",
   "devMapFetch.note": "リポジトリは raw.githubusercontent.com から読みます。これは別のオリジンのページが取得することを許可します。保存済みパックは、自分でダウンロードしたものです。",
   "devMapRepo": "リポジトリ（owner/repo）",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "メモリに保持する",
   "devMapProgress": "パートのダウンロード中に進捗バーを表示",
   "devMap.label": "このマップタイルには複数のバージョンがあります",

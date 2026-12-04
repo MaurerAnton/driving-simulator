@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "uložený balíček mapy",
   "devMapFetch.note": "Úložiště se čte z raw.githubusercontent.com, což dovoluje stránce z jiného původu ji stáhnout; uložený balíček je ten, který jste si sami stáhli.",
   "devMapRepo": "Úložiště (vlastník/repo)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "Držet v paměti",
   "devMapProgress": "Zobrazit průběh při stahování části",
   "devMap.label": "Tato dlaždice mapy má několik verzí",

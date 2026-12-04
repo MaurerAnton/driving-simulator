@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "저장된 지도 팩",
   "devMapFetch.note": "저장소는 raw.githubusercontent.com에서 읽습니다. 이는 다른 출처의 페이지가 가져오는 것을 허용합니다. 저장된 팩은 직접 다운로드한 것입니다.",
   "devMapRepo": "저장소 (owner/repo)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "메모리에 유지",
   "devMapProgress": "부분 다운로드 중 진행률 표시줄 표시",
   "devMap.label": "이 지도 타일에는 여러 버전이 있습니다",

@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "een opgeslagen kaartpack",
   "devMapFetch.note": "De repository wordt gelezen van raw.githubusercontent.com, wat een pagina op een andere herkomst toestaat het op te halen; een opgeslagen pack is er een die je zelf hebt gedownload.",
   "devMapRepo": "Repository (eigenaar/repo)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "In geheugen houden",
   "devMapProgress": "Een voortgangsbalk tonen terwijl een deel wordt gedownload",
   "devMap.label": "Deze tegel van de kaart heeft meerdere versies",

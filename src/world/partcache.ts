@@ -31,6 +31,8 @@ export interface PartCacheOptions {
   ref?: string;
   /** the folder of the parts in that repository, for 'repo' */
   dir?: string;
+  /** whole addresses of map-assets (ending in a slash), tried in this order, for 'repo' */
+  bases?: string[];
   /** how much of the parts to keep in memory, in megabytes */
   budgetMb: number;
   /** called while a part downloads: its share (0 … 1), or -1 when the size is not known */
@@ -99,9 +101,32 @@ export function repoSource(repo: string, ref: string, dir: string, onProgress?: 
   return (file) => fetchBytes(`${base}${file}`, onProgress);
 }
 
+/**
+ * The parts from several addresses at once.  The same layout of map-assets may
+ * be served from more than one place – the mirror on Hugging Face (datasets
+ * `resolve/` answers with the CORS header a page on another origin needs, and
+ * with range requests), and the repository itself.  The first address that has
+ * the file wins; one that is momentarily away (the mirror is being written to)
+ * falls through to the next.
+ */
+export function mirrorSource(bases: string[], onProgress?: (share: number) => void): PartSource {
+  const roots = bases.filter((b) => typeof b === 'string' && b.trim().length > 0).map((b) => (b.endsWith('/') ? b : `${b}/`));
+  if (roots.length === 0) return () => Promise.resolve(null);
+  return async (file) => {
+    for (const root of roots) {
+      const bytes = await fetchBytes(`${root}${file}`, onProgress);
+      if (bytes) return bytes;
+    }
+    return null;
+  };
+}
+
 /** The source the chosen method gives: how a part's bytes are had. */
 export function sourceFor(method: FetchMethod, opts: PartCacheOptions, siteBase: string): PartSource {
-  if (method === 'repo') return repoSource(opts.repo ?? 'MaurerAnton/driving-simulator', opts.ref ?? 'main', opts.dir ?? 'map-assets', opts.onProgress);
+  if (method === 'repo') {
+    if (opts.bases && opts.bases.length > 0) return mirrorSource(opts.bases, opts.onProgress);
+    return repoSource(opts.repo ?? 'MaurerAnton/driving-simulator', opts.ref ?? 'main', opts.dir ?? 'map-assets', opts.onProgress);
+  }
   if (method === 'pack') {
     // the stored map pack answers map files through mapFetch; a part is one of them
     return (file) => fetchBytes(`map-assets/${file}`, opts.onProgress);

@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "збережений пакет карти",
   "devMapFetch.note": "Репозиторій читається з raw.githubusercontent.com, що дозволяє сторінці з іншого джерела завантажити його; збережений пакет — це той, який ви самі завантажили.",
   "devMapRepo": "Репозиторій (власник/репо)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "Тримати в пам’яті",
   "devMapProgress": "Показувати смугу прогресу, поки частину завантажують",
   "devMap.label": "У цієї плитки карти кілька версій",

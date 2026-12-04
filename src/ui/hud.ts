@@ -1306,6 +1306,22 @@ export class Hud {
         row.append(input, l);
         target.append(row);
       }
+      {
+        // where map-assets is read from: whole addresses, in the order they are tried
+        const area = el('textarea');
+        area.rows = 2;
+        area.spellcheck = false;
+        area.value = s.devMapBases.join(' ');
+        area.onchange = () => {
+          const list = area.value.split(/[\s,]+/).map((b) => b.trim()).filter((b) => /^https?:\/\/\S+\/$/.test(b));
+          s.devMapBases = list.length > 0 ? list : [...DEFAULT_SETTINGS.devMapBases];
+          saveSettings(s);
+          this.onSettingsChanged();
+        };
+        const l = el('label', '', this.t('devMapBases'));
+        target.append(l, area);
+        target.append(el('p', 'note', this.t('devMapBases.note')));
+      }
       select(this.t('devMapRam'), String(s.devMapRam), [['64', '64 MB'], ['128', '128 MB'], ['256', '256 MB'], ['512', '512 MB'], ['1024', '1024 MB']], (v) => (s.devMapRam = Number(v)));
       check(this.t('devMapProgress'), s.devMapProgress, (v) => (s.devMapProgress = v));
       target.append(el('p', 'note', this.t('devMap.note')));

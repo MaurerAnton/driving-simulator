@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "një paketë hartë e ruajtur",
   "devMapFetch.note": "Depozita lexohet nga raw.githubusercontent.com, që lejon një faqe nga origjinë tjetër ta shkarkojë; paketa e ruajtur është ajo që e ke shkarkuar vetë.",
   "devMapRepo": "Depozita (pronar/repo)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "Mbaj në kujtesë",
   "devMapProgress": "Shfaq një shirit progresi gjarkohet një pjesë",
   "devMap.label": "Kjo pllakë e hartës ka disa versione",

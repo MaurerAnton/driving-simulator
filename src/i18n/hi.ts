@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "सहेजा गया मानचित्र पैक",
   "devMapFetch.note": "रिपॉज़िटरी raw.githubusercontent.com से पढ़ी जाती है, जो किसी अन्य मूल के पेज को उसे खींचने की अनुमति देती है; सहेजा गया पैक वह है जो आपने खुद डाउनलोड किया।",
   "devMapRepo": "रिपॉज़िटरी (मालिक/रिपो)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "मेमोरी में रखें",
   "devMapProgress": "कोई भाग डाउनलोड होते समय प्रगति बार दिखाएँ",
   "devMap.label": "इस नक्शा टाइल के कई संस्करण हैं",

@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "un pachet de hartă salvat",
   "devMapFetch.note": "Depozitul se citește de pe raw.githubusercontent.com, ceea ce permite unei pagini de altă origine să-l descarce; pachetul salvat este cel pe care l-ai descărcat tu.",
   "devMapRepo": "Depozit (proprietar/repo)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "Ține în memorie",
   "devMapProgress": "Arată o bară de progres în timp ce o bucată se descarcă",
   "devMap.label": "Această dală a hărții are mai multe versiuni",

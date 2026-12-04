@@ -65,19 +65,24 @@ export function regionFiles(id: string, source: RegionSource): MapFiles {
 
 /**
  * A source that fetches a region's files from map-assets at `base` (the site's
- * map folder, or the raw.githubusercontent address of map-assets).  A file that
- * is not there is null (the loader treats it as missing).
+ * map folder, or a raw.githubusercontent address of map-assets).  Several
+ * addresses may be given – the mirror on Hugging Face and the repository – and
+ * then the first that has the file wins.  A file that is nowhere is null (the
+ * loader treats it as missing).
  */
-export function regionFetchSource(base: string, fetchFn: typeof fetch = fetch): RegionSource {
-  const root = base.endsWith('/') ? base : `${base}/`;
+export function regionFetchSource(base: string | string[], fetchFn: typeof fetch = fetch): RegionSource {
+  const roots = (Array.isArray(base) ? base : [base]).filter((b) => typeof b === 'string' && b.trim().length > 0).map((b) => (b.endsWith('/') ? b : `${b}/`));
   return async (file) => {
-    try {
-      const res = await fetchFn(`${root}${file}`);
-      if (!res.ok) return null;
-      return new Uint8Array(await res.arrayBuffer());
-    } catch {
-      return null;
+    for (const root of roots) {
+      try {
+        const res = await fetchFn(`${root}${file}`);
+        if (!res.ok) continue;
+        return new Uint8Array(await res.arrayBuffer());
+      } catch {
+        // (offline, or this address is away: try the next)
+      }
     }
+    return null;
   };
 }
 
@@ -89,6 +94,8 @@ export interface RegionFetch {
   ref: string;
   /** the folder of map-assets in that repository */
   dir: string;
+  /** whole addresses of map-assets (ending in a slash), tried in this order; without them the repository above */
+  bases?: string[];
 }
 
 /**
@@ -98,8 +105,9 @@ export interface RegionFetch {
  */
 export function regionSourceFor(fetchOpt: RegionFetch | null, siteBase: string, fetchFn: typeof fetch = fetch): RegionSource {
   if (fetchOpt) {
-    const root = `https://raw.githubusercontent.com/${fetchOpt.repo}/${fetchOpt.ref}/${fetchOpt.dir.replace(/\/+$/, '')}/`;
-    return regionFetchSource(root, fetchFn);
+    const own = `https://raw.githubusercontent.com/${fetchOpt.repo}/${fetchOpt.ref}/${fetchOpt.dir.replace(/\/+$/, '')}/`;
+    const roots = fetchOpt.bases && fetchOpt.bases.length > 0 ? fetchOpt.bases : [own];
+    return regionFetchSource(roots, fetchFn);
   }
   return regionFetchSource(siteBase, fetchFn);
 }

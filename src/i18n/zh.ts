@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "已存储的地图包",
   "devMapFetch.note": "仓库从 raw.githubusercontent.com 读取，这允许其他源的页面获取它；已存储的包是你自己下载的那个。",
   "devMapRepo": "仓库（所有者/仓库）",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "保持在内存中",
   "devMapProgress": "下载部分时显示进度条",
   "devMap.label": "此地图图块有多个版本",

@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "بسته نقشه ذخیره‌شده",
   "devMapFetch.note": "مخزن از raw.githubusercontent.com خوانده می‌شود که به صفحه‌ای از مبدأ دیگر اجازه می‌دهد آن را بگیرد؛ بسته ذخیره‌شده همانی است که خودتان دانلود کرده‌اید.",
   "devMapRepo": "مخزن (مالک/مخزن)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "نگه‌داشتن در حافظه",
   "devMapProgress": "نشان دادن نوار پیشرفت هنگام دانلود یک قطعه",
   "devMap.label": "این کاشی نقشه چند نسخه دارد",

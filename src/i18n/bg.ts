@@ -1095,6 +1095,8 @@ const dict: Dict = {
   "devMapFetch.pack": "запакван пакет с карта",
   "devMapFetch.note": "Хранилището се чете от raw.githubusercontent.com, което позволява на страница от друг произход да го зареди; запакваният пакет е този, който сте свалили сами.",
   "devMapRepo": "Хранилище (собственик/репо)",
+  "devMapBases": "Addresses of map-assets (whole URLs, first that answers wins)",
+  "devMapBases.note": "One address per line or separated by spaces, each ending in a slash. The first is the mirror on Hugging Face, the second the repository itself. Applies from the next map load.",
   "devMapRam": "Да се държи в паметта",
   "devMapProgress": "Показване на лента на напредъка, докато се сваля част",
   "devMap.label": "Тази плочка на картата има няколко версии",
