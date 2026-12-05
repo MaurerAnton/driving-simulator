@@ -1,5 +1,5 @@
 {
-  "latest": "mecklenburg-west",
+  "latest": "brandenburg-s-d",
   "regions": [
     {
       "id": "suedwest",
@@ -14512,6 +14512,23 @@
         "1115.tar",
         "1116.tar",
         "1117.tar"
+      ]
+    },
+    {
+      "id": "brandenburg-s-d",
+      "name": "Brandenburg Süd",
+      "box": [
+        217000,
+        -119000,
+        299000,
+        -74000
+      ],
+      "map": "regions/brandenburg-s-d/map.json",
+      "tiles": [
+        "1128.tar",
+        "1129.tar",
+        "1130.tar",
+        "1135.tar"
       ]
     }
   ]
