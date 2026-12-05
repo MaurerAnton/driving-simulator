@@ -529,8 +529,7 @@ jobs:
       # höchstens 2 GiB sein – darum in Häppchen von vier Teilen, und der Index zuletzt,
       # damit er nie auf eine Datei zeigt, die noch nicht da ist.
       - name: In das Repository legen (map-assets/)
-        if: ${{ inputs.region_only != true }}
-        if: ${{ inputs.commit }}
+        if: ${{ inputs.region_only != true && inputs.commit }}
         env:
           TARGET: ${{ inputs.commit_path }}
           START_AT: ${{ inputs.start_at }}
@@ -661,8 +660,7 @@ jobs:
       # herunter und legt sie unter map-assets/ im Repository ab (nur so kommen sie mit CORS
       # zum Spiel)
       - name: Ins Release legen
-        if: ${{ inputs.region_only != true }}
-        if: ${{ inputs.to_release != '' }}
+        if: ${{ inputs.region_only != true && inputs.to_release != '' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ inputs.to_release }}
