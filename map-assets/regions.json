@@ -1,5 +1,5 @@
 {
-  "latest": "mecklenburgische-seenplatte-und-vorpommern",
+  "latest": "rheinland-pfalz-west",
   "regions": [
     {
       "id": "suedwest",
@@ -14449,6 +14449,23 @@
         "1108.tar",
         "1109.tar",
         "1110.tar"
+      ]
+    },
+    {
+      "id": "rheinland-pfalz-west",
+      "name": "Rheinland-Pfalz West",
+      "box": [
+        -144000,
+        57000,
+        -89000,
+        114000
+      ],
+      "map": "regions/rheinland-pfalz-west/map.json",
+      "tiles": [
+        "1120.tar",
+        "1121.tar",
+        "1122.tar",
+        "1123.tar"
       ]
     }
   ]
