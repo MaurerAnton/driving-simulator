@@ -1,5 +1,5 @@
 {
-  "latest": "rheinland-pfalz-mitte",
+  "latest": "niedersachsen-nord",
   "regions": [
     {
       "id": "suedwest",
@@ -14402,6 +14402,20 @@
         "1160.tar",
         "1161.tar",
         "1162.tar"
+      ]
+    },
+    {
+      "id": "niedersachsen-nord",
+      "name": "Niedersachsen Nord",
+      "box": [
+        -17000,
+        -225000,
+        72000,
+        -175000
+      ],
+      "map": "regions/niedersachsen-nord/map.json",
+      "tiles": [
+        "1118.tar"
       ]
     }
   ]
