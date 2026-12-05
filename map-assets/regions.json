@@ -1,5 +1,5 @@
 {
-  "latest": "rheinland-pfalz-west",
+  "latest": "brandenburg-west",
   "regions": [
     {
       "id": "suedwest",
@@ -14466,6 +14466,21 @@
         "1121.tar",
         "1122.tar",
         "1123.tar"
+      ]
+    },
+    {
+      "id": "brandenburg-west",
+      "name": "Brandenburg West",
+      "box": [
+        163000,
+        -203000,
+        224000,
+        -143000
+      ],
+      "map": "regions/brandenburg-west/map.json",
+      "tiles": [
+        "1131.tar",
+        "1132.tar"
       ]
     }
   ]
