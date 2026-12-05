@@ -58,6 +58,14 @@ on:
         description: 'Wohin im Repository (map-assets: die Vorgabe des Spiels)'
         type: string
         default: 'map-assets'
+      region_only:
+        description: 'Nur die Region nachtragen, keine Teile neu packen: die Kacheln liegen schon in index.json (die regions-id eines Rechtecks, das von einem gleichnamigen überschrieben wurde).'
+        type: boolean
+        default: false
+      region_tiles:
+        description: 'Nur bei region_only: welche Teile die Region trägt (z.B. "1115.tar 1116.tar"), je Release in der Reihenfolge von releases, mit "/" getrennt'
+        type: string
+        default: ''
 
 permissions:
   contents: write   # das Kartenpaket lesen, und ein Release schreiben, wenn to_release genannt ist
@@ -85,6 +93,8 @@ jobs:
           TYPE: ${{ inputs.type }}
           PART_MB: ${{ inputs.part_mb }}
           START_AT: ${{ inputs.start_at }}
+          REGION_ONLY: ${{ inputs.region_only }}
+          REGION_TILES: ${{ inputs.region_tiles }}
         run: |
           set -euo pipefail
           cat > "$RUNNER_TEMP/mkparts2.py" <<'PY'
@@ -273,21 +283,27 @@ jobs:
             # die Teile gehören zusammen: zusammengesetzt sind sie wieder ein tar (map/)
             ( cd "$work" && cat map.tar.* > map.tar && rm -f map.tar.* && tar xf map.tar && rm -f map.tar )
             echo "Karte: $(du -sh "$work/map" | cut -f1), $(find "$work/map/tiles" -name '*.fsb' | wc -l) Kacheln"
-            python3 "$RUNNER_TEMP/mkparts2.py" "$work/map" parts "$TYPE" "$wanted" "$first" "$RUNNER_TEMP/frag-$i.json" \
-              | tee "$RUNNER_TEMP/part-$i.json"
-            # geprüft, solange die Karte noch da ist: jede Kachel, die aus einem Teil kommt,
-            # muss die der Karte sein – Byte für Byte
-            python3 "$RUNNER_TEMP/checktiles.py" "$work/map" parts "$TYPE" "$RUNNER_TEMP/frag-$i.json"
-            # und, wenn der Code des Spiels schon im Repository liegt, auch mit ihm
-            if [ -f src/world/patchpart.ts ]; then
-              SRC_BASE="$GITHUB_WORKSPACE/src/world" node "$RUNNER_TEMP/checkparts.mjs" \
-                "$work/map" parts "$TYPE" "$RUNNER_TEMP/frag-$i.json"
+            if [ "$REGION_ONLY" != "true" ]; then
+              python3 "$RUNNER_TEMP/mkparts2.py" "$work/map" parts "$TYPE" "$wanted" "$first" "$RUNNER_TEMP/frag-$i.json" \
+                | tee "$RUNNER_TEMP/part-$i.json"
+              # geprüft, solange die Karte noch da ist: jede Kachel, die aus einem Teil kommt,
+              # muss die der Karte sein – Byte für Byte
+              python3 "$RUNNER_TEMP/checktiles.py" "$work/map" parts "$TYPE" "$RUNNER_TEMP/frag-$i.json"
+              # und, wenn der Code des Spiels schon im Repository liegt, auch mit ihm
+              if [ -f src/world/patchpart.ts ]; then
+                SRC_BASE="$GITHUB_WORKSPACE/src/world" node "$RUNNER_TEMP/checkparts.mjs" \
+                  "$work/map" parts "$TYPE" "$RUNNER_TEMP/frag-$i.json"
+              else
+                echo "::notice::src/world/patchpart.ts liegt nicht im Repository – die Prüfung mit dem Code des Spiels entfällt (jede Kachel wurde mit Python geprüft)"
+              fi
+              first=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))[-1]['n']+1)" "$RUNNER_TEMP/frag-$i.json")
+              echo "$tag" >> "$RUNNER_TEMP/tags"
+              echo "$RUNNER_TEMP/frag-$i.json" >> "$RUNNER_TEMP/fragments"
             else
-              echo "::notice::src/world/patchpart.ts liegt nicht im Repository – die Prüfung mit dem Code des Spiels entfällt (jede Kachel wurde mit Python geprüft)"
+              # (die Region nur nachtragen: die Teile liegen schon in index.json – nichts gepackt,
+              #  keine neuen Nummern, kein neuer Fragment- und kein index-Schritt)
+              echo "   (region_only: keine Teile gepackt, nur die Region)"
             fi
-            first=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))[-1]['n']+1)" "$RUNNER_TEMP/frag-$i.json")
-            echo "$tag" >> "$RUNNER_TEMP/tags"
-            echo "$RUNNER_TEMP/frag-$i.json" >> "$RUNNER_TEMP/fragments"
             # die Region: die Karte als Region in map-assets/regions/<id>/ (map.json, net, w/, kleine Dateien)
             # – die Region, die das Spiel lädt, wenn man sie in den Einstellungen wählt (world/regionfiles.ts).
             # Die Karte ist noch da: die Dateien kommen, bevor work weg ist.
@@ -306,9 +322,14 @@ jobs:
               # (the Lower Saxony campaign named its releases karte-niedersachsen-<ort>--<n><datum>: the second
               #  rule takes that off, so the region is niedersachsen-<ort>)
               # die Teile dieses Laufs (aus dem Fragment) tragen die Kacheln der Region:
-              # build-regions bekommt sie, damit regions.json sagt, welcher Teil sie hält
+              # build-regions bekommt sie, damit regions.json sagt, welcher Teil sie hält.
+              # (region_only: die Teile kommen aus region_tiles, in der Reihenfolge der releases,
+              #  je Release mit "/" getrennt – die Kacheln liegen schon in index.json.)
               tileargs=()
-              if [ -f "$RUNNER_TEMP/frag-$i.json" ]; then
+              if [ "$REGION_ONLY" = "true" ]; then
+                sel=$(echo "$REGION_TILES" | cut -d' ' -f"$i")
+                for f in $sel; do tileargs+=(--tiles "$f"); done
+              elif [ -f "$RUNNER_TEMP/frag-$i.json" ]; then
                 while IFS= read -r f; do tileargs+=(--tiles "$f"); done < <(python3 -c "import json,sys; [print(x['file']) for x in json.load(open(sys.argv[1]))]" "$RUNNER_TEMP/frag-$i.json")
               fi
               node tools/build-regions.ts --map "$work/map" --id "$rid" \
@@ -326,6 +347,7 @@ jobs:
           echo "$i Karten, $(find parts -name '*.tar' | wc -l) Teile"
 
       - name: index.json zusammensetzen
+        if: ${{ inputs.region_only != true }}
         run: |
           set -euo pipefail
           cat > "$RUNNER_TEMP/mergeindex.py" <<'PY'
@@ -360,6 +382,7 @@ jobs:
 
       # die Karten sind weg – jetzt zählt nur noch, was das Spiel aus dem einen map-assets/ liest
       - name: Prüfen – das zusammengesetzte map-assets lesen (Python, und der Code des Spiels, wenn er im Repository liegt)
+        if: ${{ inputs.region_only != true }}
         env:
           TYPE: ${{ inputs.type }}
         run: |
@@ -460,6 +483,7 @@ jobs:
           fi
 
       - name: Zusammenfassung
+        if: ${{ inputs.region_only != true }}
         run: |
           set -euo pipefail
           python3 - "$RUNNER_TEMP" <<'PY' >> "$GITHUB_STEP_SUMMARY"
@@ -493,6 +517,7 @@ jobs:
           du -sh parts
 
       - uses: actions/upload-artifact@v4
+        if: ${{ inputs.region_only != true }}
         with:
           name: map-assets
           path: parts
@@ -504,6 +529,7 @@ jobs:
       # höchstens 2 GiB sein – darum in Häppchen von vier Teilen, und der Index zuletzt,
       # damit er nie auf eine Datei zeigt, die noch nicht da ist.
       - name: In das Repository legen (map-assets/)
+        if: ${{ inputs.region_only != true }}
         if: ${{ inputs.commit }}
         env:
           TARGET: ${{ inputs.commit_path }}
@@ -635,6 +661,7 @@ jobs:
       # herunter und legt sie unter map-assets/ im Repository ab (nur so kommen sie mit CORS
       # zum Spiel)
       - name: Ins Release legen
+        if: ${{ inputs.region_only != true }}
         if: ${{ inputs.to_release != '' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
