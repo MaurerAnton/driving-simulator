@@ -63,7 +63,7 @@ on:
         type: boolean
         default: false
       region_tiles:
-        description: 'Nur bei region_only: welche Teile die Region trägt (z.B. "1115.tar 1116.tar"), je Release in der Reihenfolge von releases, mit "/" getrennt'
+        description: 'Nur bei region_only: welche Teile die Region trägt, leerraum-getrennt (z.B. "1115.tar 1116.tar 1117.tar") – ein Release pro Lauf'
         type: string
         default: ''
 
@@ -327,8 +327,8 @@ jobs:
               #  je Release mit "/" getrennt – die Kacheln liegen schon in index.json.)
               tileargs=()
               if [ "$REGION_ONLY" = "true" ]; then
-                sel=$(echo "$REGION_TILES" | cut -d' ' -f"$i")
-                for f in $sel; do tileargs+=(--tiles "$f"); done
+                # (flache, leerraum-getrennte liste – ein Release pro Lauf: die teile gelten alle)
+                for f in $REGION_TILES; do tileargs+=(--tiles "$f"); done
               elif [ -f "$RUNNER_TEMP/frag-$i.json" ]; then
                 while IFS= read -r f; do tileargs+=(--tiles "$f"); done < <(python3 -c "import json,sys; [print(x['file']) for x in json.load(open(sys.argv[1]))]" "$RUNNER_TEMP/frag-$i.json")
               fi
