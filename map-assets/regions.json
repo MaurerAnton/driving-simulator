@@ -1,5 +1,5 @@
 {
-  "latest": "niedersachsen-nord",
+  "latest": "brandenburg-nordost",
   "regions": [
     {
       "id": "suedwest",
@@ -14416,6 +14416,21 @@
       "map": "regions/niedersachsen-nord/map.json",
       "tiles": [
         "1118.tar"
+      ]
+    },
+    {
+      "id": "brandenburg-nordost",
+      "name": "Brandenburg Nordost",
+      "box": [
+        247000,
+        -273000,
+        312000,
+        -205000
+      ],
+      "map": "regions/brandenburg-nordost/map.json",
+      "tiles": [
+        "1126.tar",
+        "1127.tar"
       ]
     }
   ]
