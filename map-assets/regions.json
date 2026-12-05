@@ -1,5 +1,5 @@
 {
-  "latest": "brandenburg-nordost",
+  "latest": "mecklenburgische-seenplatte-und-vorpommern",
   "regions": [
     {
       "id": "suedwest",
@@ -14431,6 +14431,24 @@
       "tiles": [
         "1126.tar",
         "1127.tar"
+      ]
+    },
+    {
+      "id": "mecklenburgische-seenplatte-und-vorpommern",
+      "name": "Mecklenburgische Seenplatte und Vorpommern",
+      "box": [
+        191000,
+        -338000,
+        247000,
+        -226000
+      ],
+      "map": "regions/mecklenburgische-seenplatte-und-vorpommern/map.json",
+      "tiles": [
+        "1106.tar",
+        "1107.tar",
+        "1108.tar",
+        "1109.tar",
+        "1110.tar"
       ]
     }
   ]
