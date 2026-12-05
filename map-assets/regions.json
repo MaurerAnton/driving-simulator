@@ -1,5 +1,5 @@
 {
-  "latest": "brandenburg-west",
+  "latest": "brandenburg-ost",
   "regions": [
     {
       "id": "suedwest",
@@ -14481,6 +14481,21 @@
       "tiles": [
         "1131.tar",
         "1132.tar"
+      ]
+    },
+    {
+      "id": "brandenburg-ost",
+      "name": "Brandenburg Ost",
+      "box": [
+        299000,
+        -167000,
+        348000,
+        -101000
+      ],
+      "map": "regions/brandenburg-ost/map.json",
+      "tiles": [
+        "1133.tar",
+        "1134.tar"
       ]
     }
   ]
