@@ -1,5 +1,5 @@
 {
-  "latest": "sachsen-anhalt",
+  "latest": "rheinland-pfalz-mitte",
   "regions": [
     {
       "id": "suedwest",
@@ -14368,6 +14368,40 @@
       "tiles": [
         "1153.tar",
         "1154.tar"
+      ]
+    },
+    {
+      "id": "rheinland-pfalz-mitte",
+      "name": "Rheinland-Pfalz Mitte",
+      "box": [
+        -144000,
+        114000,
+        -115000,
+        229000
+      ],
+      "map": "regions/rheinland-pfalz-mitte/map.json",
+      "tiles": [
+        "1155.tar",
+        "1156.tar",
+        "1157.tar",
+        "1158.tar",
+        "1159.tar"
+      ]
+    },
+    {
+      "id": "brandenburg-nord",
+      "name": "Brandenburg Nord",
+      "box": [
+        224000,
+        -205000,
+        317000,
+        -167000
+      ],
+      "map": "regions/brandenburg-nord/map.json",
+      "tiles": [
+        "1160.tar",
+        "1161.tar",
+        "1162.tar"
       ]
     }
   ]
