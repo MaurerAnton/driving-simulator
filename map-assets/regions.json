@@ -1,5 +1,5 @@
 {
-  "latest": "brandenburg-ost",
+  "latest": "mecklenburg-west",
   "regions": [
     {
       "id": "suedwest",
@@ -14496,6 +14496,22 @@
       "tiles": [
         "1133.tar",
         "1134.tar"
+      ]
+    },
+    {
+      "id": "mecklenburg-west",
+      "name": "Mecklenburg West",
+      "box": [
+        145000,
+        -320000,
+        189000,
+        -205000
+      ],
+      "map": "regions/mecklenburg-west/map.json",
+      "tiles": [
+        "1115.tar",
+        "1116.tar",
+        "1117.tar"
       ]
     }
   ]
